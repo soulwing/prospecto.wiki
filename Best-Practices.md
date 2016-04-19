@@ -7,6 +7,7 @@ This page identifies several best practices for using Prospecto in your applicat
 5. [Apply a View to Create Persistent Entities] (#apply-a-view-to-create-persistent-entities)
 6. [Apply a View to Update Persistent Entities] (#apply-a-view-to-update-persistent-entities)
 7. [Use the Same View Template for Single-Entity Find and Update] (#use-the-same-view-template-for-single-entity-find-and-update)
+8. [Use the View Envelope for Collection Metadata] (#use-the-view-envelope-for-collection-metadata)
 
 The examples used in the practices described here all use Java EE standard technologies, such as JPA, CDI, and JAX-RS. If you're using another framework, the practices are generally still appropriate, but the execution will be a little different.
 
@@ -275,3 +276,13 @@ In all of our examples in this section, we have used the same `LEAGUE_DETAIL` vi
 
 If there are properties of the entity that should not be updatable be the client, use the template builder's `allow`
 directive to allow only READ access to such properties.
+
+## Use the View Envelope for Collection Metadata
+
+TODO:
+* example with array of objects template
+* service method
+** query to count the number of objects that could go in the array
+** query to fetch some of the objects using a caller specified offset and limit
+** view envelope properties are set to indicate the offset and total number of records
+* resource method has query parameters for offset and limit
