@@ -50,9 +50,6 @@ public interface LeagueService {
 
 Notice that this interface does not expose any of the domain model's entity types to a caller. Instead all information about the domain model is exchanged using `View` instances. Using this fully encapsulated approach ensures that your web tier cannot become inappropriately coupled to domain model details. Your web clients only know the structure and details of the views you choose to expose.
 
-Another less obvious benefit of this approach is that all view generation and view application occurs inside of a service
-method within the context of a database transaction and active persistence session. This ensures that all of the model attributes needed in your view have been fetched and composed in the view before the transaction ends and the session closes. If you ever had to make arrangements to keep a persistence session open while your web tier rendered a view, to avoid lazy initialization exceptions, you'll appreciate why this approach is preferred.
-
 ### Produce Textual Representations in the Web Tier
 
 In the web tier, you can use Prospecto's bundled JAX-RS ``MessageBodyWriter` implementations to transparently transform your `View` instances to and from the textual representation format preferred by your client. 
@@ -76,9 +73,14 @@ public class LeagueResource {
 
   @POST
   public Response postLeague(View leagueView, @Context UriInfo uriInfo) {
-    UUID id = leagueService.createLeague(leagueView);
-    URI location = uriInfo.getRequestUriBuilder().path("{id}").build(id);
-    return Response.created(location).build();
+    try {
+      UUID id = leagueService.createLeague(leagueView);
+      URI location = uriInfo.getRequestUriBuilder().path("{id}").build(id);
+      return Response.created(location).build();
+    }
+    catch (ViewInputException ex) {
+      throw new BadRequestException(ex);
+    }
   }
 
   @GET
@@ -104,6 +106,9 @@ public class LeagueResource {
     catch (UpdateConflictException ex) {
       throw new ClientErrorException(Response.Status.CONFLICT, ex);
     }
+    catch (ViewInputException ex) {
+      throw new BadRequestException(ex);
+    }
   }
 
   @DELETE
@@ -120,4 +125,40 @@ The `getLeagues`, `getLeague`, and `putLeague` methods all return a Prospecto `V
 The `postLeague` and `putLeague` methods both accept a `View` parameter. JAX-RS will collaborate with one of Prospecto's `MessageBodyReader` providers to transform the JSON or XML received from a client into a `View`. The `@Consumes` annotation on the resource class informs JAX-RS that your resource methods can accept either JSON or XML as an input representation for a view.
 
 Note that each of the resource methods is really just doing simple adaptation between your web client and your service interface. This is not accidental. By adopting Prospecto views as the means of conveying model information to and from your client, you've fully adopted the "View" in "MVC", and these resource methods are now simply providing a part of the "Control" function.
+
+### Apply a View to Create Persistent Entities
+
+Prospecto can use a `View` to create a persistent model entity.  Your client merely submits a textual representation of a view that contains at least the minimal information needed to create the model entity, and Prospecto along with your persistence framework can do the rest.
+
+Here's how we might implement the `createLeague` method in our example `LeagueService` interface.
+
+```
+@ApplicationScoped
+@Transactional
+public class LeagueServiceBean implements LeagueService {
+
+  @PersistenceContext
+  private EntityManager entityManager;
+
+  @Override
+  public UUID createLeague(League leagueView) {
+    League league = (League) LeagueViews.LEAGUE_DETAIL
+        .createApplicator(view, viewContext).create();
+    league.setId(UUID.randomUuid());
+    entityManager.persist(league)
+    return league.getId();
+  }
+ 
+  // ... other service methods
+
+}
+```
+
+This implementation creates a `ViewApplicator` and uses it to create an instance of `League` from a view that (supposedly) contains the details for a league. After creating the league entity, we give it a unique identifier (replacing any identifier specified by the client) and ask the JPA entity manager to make it persistent.
+
+If the contents of the view are inconsistent with those specified by the `LEAGUE_DETAIL` view, the applicator will throw a `ViewInputException`. Our `postLeague` resource method anticipates this exception and returns an HTTP 400 Bad Request response status to the client.
+
+If we wish we can allow the client to also specify conferences for the league in the view. In order for those conferences to be made persistent, we can simply use the PERSIST cascade type option for JPA on the league entity. Alternatively, we can use a `ViewNodeEntityListener` to listen for conference entities created while the view is applied to create the league entity.
+
+### Apply a View to Update Persistent Entities
 
