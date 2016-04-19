@@ -147,11 +147,13 @@ representation of our view using using a `ViewWriter` as shown in the
 following example.
 
 ```
-// ... same setup as before to create the league and the template
-
-View leagueView = leagueDetail.generateView(league, context);
 ViewWriterFactory writerFactory = ViewWriterFactoryProducer.getFactory("JSON");
-
 writerFactory.newWriter(leagueView, System.out).writeView();
 ```
 
+We could also generate XML just as easily.
+
+```
+ViewWriterFactory writerFactory = ViewWriterFactoryProducer.getFactory("XML");
+writerFactory.newWriter(leagueView, System.out).writeView();
+```
