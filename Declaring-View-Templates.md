@@ -1,0 +1,19 @@
+View templates are immutable after construction. This allows them to be stored as static final references in your code.  A best practice is to declare your view templates as interface constants.
+
+Here's an interface containing the league detail view we developed in [Getting Started].
+
+```
+public interface LeagueViews {
+
+  ViewTemplate LEAGUE_DETAIL = ViewTemplateBuilderProducer
+      .object("league", League.class)
+          .value("id")
+          .value("name")
+          .arrayOfObjects("conferences", "conference", Conference.class)
+              .value("id")
+              .value("name")
+          .end()
+      .build();
+
+}
+```
