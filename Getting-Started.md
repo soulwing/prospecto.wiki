@@ -124,7 +124,6 @@ accConference.setId(UUID.randomUuid());
 accConference.setName("Atlantic Coast Conference");
 league.getConferences().add(accConference);
 
-ViewTemplate leagueDetail = ...   // as shown previously
 ViewContext context = ViewContextProducer.newContext();
 View leagueView = leagueDetail.generateView(league, context);
 ```
