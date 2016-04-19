@@ -15,13 +15,13 @@ certain properties are filtered by role.
  
 In addition to supporting the generation of views to produce a textual 
 representation of your domain model, Prospecto can also apply the information 
-in a textual representation to create or update domain model instances. It 
-provides powerful hooks to allow you to customize the view application process 
-to ensure that your domain model remains consistent in the face of updates by, 
-for example, a RESTful web service client.
+in a textual representation to create or update domain model instances. In 
+addition to use standard JavaBeans mechanisms for property injection and 
+collection management, it provides powerful hooks to allow you to customize the 
+view application process to ensure that your domain model is updated according 
+to the API it exposes.
 
 Unlike approaches such as marshalling using the Java API for XML Binding (JAXB) 
 or the Jackson JSON Object Mapper, Prospecto doesn't require you to make 
 compromises in the structure or encapsulation of your domain model in order to 
 expose the right information in your model views.
-
