@@ -275,7 +275,3 @@ In all of our examples in this section, we have used the same `LEAGUE_DETAIL` vi
 
 If there are properties of the entity that should not be updatable be the client, use the template builder's `allow`
 directive to allow only READ access to such properties.
-
-
-
-This 
