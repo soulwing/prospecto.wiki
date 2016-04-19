@@ -7,6 +7,8 @@ This page identifies several best practices for using Prospecto in your applicat
 5. [Apply a View to Create Persistent Entities] (#apply-a-view-to-create-persistent-entities)
 6. [Apply a View to Update Persistent Entities] (#apply-a-view-to-update-persistent-entities)
 
+The examples used in the practices described here all use Java EE standard technologies, such as JPA, CDI, and JAX-RS. If you're using another framework, the practices are generally still appropriate, but the execution will be a little different.
+
 ## Declare View Templates as Interface Constants
 
 View templates are immutable after construction. This allows them to be stored as static final references in your code.  A best practice is to declare your view templates as interface constants.
