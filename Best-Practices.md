@@ -1,5 +1,8 @@
 This page identifies several best practices for using Prospecto in your application.
 
+1. [Declare View Templates as Interface Constants] (#declare-view-templates-as-interface-constants)
+2. [Use Views in Service Tier Interfaces] (#use-views-in-service-tier-interfaces)
+
 ### Declare View Templates as Interface Constants
 
 View templates are immutable after construction. This allows them to be stored as static final references in your code.  A best practice is to declare your view templates as interface constants.
