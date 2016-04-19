@@ -8,9 +8,9 @@ This section describes a lot of the internal details of the Prospecto implementa
 
 A `View` is essentially just a sequence of events that describe the structure and properties that were present in the source template, with values extracted from a subject model instance. The set of event types correspond roughly to the event types produced by a JSON-P parser:
 
-* object structure events: BEGIN_OBJECT, END_OBJECT
-* array structure events: BEGIN_ARRAY, END_ARRAY
-* property events: VALUE, META, DISCRIMINATOR
+* object structure events: `BEGIN_OBJECT`, `END_OBJECT`
+* array structure events: `BEGIN_ARRAY`, `END_ARRAY`
+* property events: `VALUE`, `META`, `DISCRIMINATOR`
 
 In addition to having one of these types, each view event can have a name, namespace, and value.
 
