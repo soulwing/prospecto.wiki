@@ -6,7 +6,7 @@ This page identifies several best practices for using Prospecto in your applicat
 4. [Use a CDI Producer to Create the View Context] (#use-a-cdi-producer-to-create-the-view-context)
 5. [Apply a View to Create Persistent Entities] (#apply-a-view-to-create-persistent-entities)
 6. [Apply a View to Update Persistent Entities] (#apply-a-view-to-update-persistent-entities)
-7. [Use the Same View Template for Single-Entity Find and Update] (#use-the-same-view-template-for-single-entity-query-and-update)
+7. [Use the Same View Template for Single-Entity Find and Update] (#use-the-same-view-template-for-single-entity-find-and-update)
 
 The examples used in the practices described here all use Java EE standard technologies, such as JPA, CDI, and JAX-RS. If you're using another framework, the practices are generally still appropriate, but the execution will be a little different.
 
