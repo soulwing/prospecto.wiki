@@ -4,7 +4,7 @@ This page identifies several best practices for using Prospecto in your applicat
 
 View templates are immutable after construction. This allows them to be stored as static final references in your code.  A best practice is to declare your view templates as interface constants.
 
-Here's an interface containing the league detail view we developed in [Getting Started].
+Here's an interface containing the league detail view we developed in [Getting Started] (Getting-Started).
 
 ```
 public interface LeagueViews {
