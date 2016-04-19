@@ -1,6 +1,3 @@
-Prospecto
-=========
-
 Prospecto is a toolkit for producing textual views of the information in the 
 domain model of a Java application.  
 
