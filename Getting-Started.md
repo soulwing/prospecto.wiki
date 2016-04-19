@@ -100,7 +100,7 @@ View templates are created using a `ViewTemplateBuilder`. The
 `ViewTemplateBuilderProducer` class provides several static methods that are
 used to obtain a template builder.  In this example, we used the `object`
 method to get a builder for a template whose root is a single object of 
-`League` type.  As you can see our `leagueDetail` template includes the 
+`League` type.  As you can see, our `leagueDetail` template includes the 
 `id` and `name` properties of the subject league, and an array which will 
 include the details for each conference in the league.
 
