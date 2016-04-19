@@ -6,17 +6,19 @@ View templates are immutable after construction. This allows them to be stored a
 
 Here's an interface containing the league detail view we developed in [Getting Started] (Getting-Started).
 
-    public interface LeagueViews {
+```
+public interface LeagueViews {
 
-      ViewTemplate LEAGUE_DETAIL = ViewTemplateBuilderProducer
-          .object(League.class)
+  ViewTemplate LEAGUE_DETAIL = ViewTemplateBuilderProducer
+      .object(League.class)
+          .value("id")
+          .value("name")
+          .arrayOfObjects("conferences", Conference.class)
               .value("id")
               .value("name")
-              .arrayOfObjects("conferences", Conference.class)
-                  .value("id")
-                  .value("name")
-                  .end()
               .end()
-          .build();
+          .end()
+      .build();
 
-    }
+}
+```
