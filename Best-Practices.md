@@ -58,6 +58,7 @@ Simply use `View` as the return type for resource methods that return a view in 
 
 Suppose our application exposes some JAX-RS resource methods to perform CRUD operations on persistent `League` objects. We can use the views accepted and returned by a `LeagueService` as shown in the following example.
 
+```
 @Path("/leagues")
 @Consumes({ "application/json", "application/xml" })
 @Produces({ "application/json", "application/xml" })
