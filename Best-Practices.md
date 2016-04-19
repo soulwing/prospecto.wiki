@@ -2,6 +2,10 @@ This page identifies several best practices for using Prospecto in your applicat
 
 1. [Declare View Templates as Interface Constants] (#declare-view-templates-as-interface-constants)
 2. [Use Views in Service Tier Interfaces] (#use-views-in-service-tier-interfaces)
+3. [Defer Textual Representations to the Web Tier] (#defer-textual-representations-to-the-web-tier)
+4. [Use a CDI Producer to Create the View Context] (#use-a-cdi-producer-to-create-the-view-context)
+5. [Apply a View to Create Persistent Entities] (#apply-a-view-to-create-persistent-entities)
+6. [Apply a View to Update Persistent Entities] (#apply-a-view-to-update-persistent-entities)
 
 ### Declare View Templates as Interface Constants
 
@@ -55,7 +59,7 @@ public interface LeagueService {
 
 Notice that this interface does not expose any of the domain model's entity types to a caller. Instead all information about the domain model is exchanged using `View` instances. Using this fully encapsulated approach ensures that your web tier cannot become inappropriately coupled to domain model details. Your web clients only know the structure and details of the views you choose to expose.
 
-### Produce Textual Representations in the Web Tier
+### Defer Textual Representations to the Web Tier
 
 In the web tier, you can use Prospecto's bundled JAX-RS ``MessageBodyWriter` implementations to transparently transform your `View` instances to and from the textual representation format preferred by your client. 
 
