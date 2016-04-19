@@ -2,6 +2,6 @@ Welcome to the Prospecto wiki!
 
 This is the place to find documentation on how to use Prospecto.
 
-* [What is Prospecto?] (what-is-prospecto)
+* [What is Prospecto?] (What-is-Prospecto%3F)
 * [Getting Started] (getting-started)
 * [Best Practices] (best-practices)
