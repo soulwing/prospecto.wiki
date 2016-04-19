@@ -76,7 +76,7 @@ Similarly, we might want an XML representation to look something like this:
 </league>
 ```
 
-## A Simple View Template
+### A Simple View Template
 
 The central concept in Prospecto is the _view template_. A view template
 describes a hierarchical structure of information from your domain model.  
