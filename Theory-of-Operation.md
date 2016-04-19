@@ -15,7 +15,7 @@ A `View` is essentially just a sequence of events that describe the structure an
 In addition to having one of these types, each view event can have a name, namespace, and value.
 
 When generating the textual representation of a `View`, a `ViewWriter` reads the view's event stream and makes the corresponding calls on a JSON-P generator or XML stream writer.  When reading a textual representation to create a 
-`View`, a `ViewReader` responds to the events of JSON-P parser or XML stream reader by creating the corresponding `View` event.
+`View`, a `ViewReader` responds to the events of a JSON-P parser or XML stream reader by creating the corresponding `View` event.
 
 ### How are Views Generated?
 
