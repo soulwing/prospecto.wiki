@@ -7,35 +7,32 @@ public class League {
   private String name;
   private Set<Conference> conferences = new LinkedHashSet<>();
   
-  public UUID getId() { return id; }
-  
+  public UUID getId() { return id; }  
   public void setId(UUID id) { this.id = id; }
-  
   public String getName() { return name; }
-  
-  public void setName(String name) { this.name = name; }
-  
+  public void setName(String name) { this.name = name; }  
   public Set<Conference> getConferences() { return conferences; }
   
 }
 ```
 
 A `League` as a one-to-many association to `Conference`.  Let's suppose for
-now that a conference just has an id and a name.
+now that a conference just has an id and a name and a reference back to its
+`League`.
 
 ```
 public class Conference {
   private UUID id;
   private String name;
+  private League league;
 
   public UUID getId() { return id; }
-  
   public void setId(UUID id) { this.id = id; }
-  
   public String getName() { return name; }
-  
   public void setName(String name) { this.name = name; }
-  
+  public void getLeague() { return league; }
+  public void setLeague(League league) { this.league = league; }
+
 }
 ```
 
@@ -83,8 +80,8 @@ Similarly, we might want an XML representation to look something like this:
 
 The central concept in Prospecto is the _view template_. A view template
 describes a hierarchical structure of information from your domain model.  
-The following shows how we might construct a view template for this part of our 
-domain model.
+
+The following shows how we might construct a view template for a `League`.
 
 ```
 ViewTemplate leagueDetail = ViewTemplateBuilderProducer
@@ -109,12 +106,10 @@ include the details for each conference in the league.
 
 ### Generating a View from a Template
 
-Using a template an an instance of the corresponding model type, we can 
-generate a `View` as follows:
+Using an instance of `League` and our template, we can generate a 
+`View` containing the details of our league as follows.
 
 ```
-ViewTemplate leagueDetail = ...   // as shown previously
-
 League league = new League();
 league.setId(UUID.randomUuid());
 league.setName("NCAA Softball");
@@ -129,6 +124,7 @@ accConference.setId(UUID.randomUuid());
 accConference.setName("Atlantic Coast Conference");
 league.getConferences().add(accConference);
 
+ViewTemplate leagueDetail = ...   // as shown previously
 ViewContext context = ViewContextProducer.newContext();
 View leagueView = leagueDetail.generateView(league, context);
 ```
@@ -146,14 +142,16 @@ customize many aspects of the view generation and view application processes.
 More on the power of the view context later.   
 
 The `View` instance we generated is *not* JSON or XML or any other textual 
-representation of the model data, but it can be used to create a textual 
-representation using a `ViewWriter`.
+representation of the model data. We can easily create any supported textual
+representation of our view using using a `ViewWriter` as shown in the 
+following example.
 
 ```
-// ... setup as before
+// ... same setup as before to create the league and the template
 
 View leagueView = leagueDetail.generateView(league, context);
 ViewWriterFactory writerFactory = ViewWriterFactoryProducer.getFactory("JSON");
 
 writerFactory.newWriter(leagueView, System.out).writeView();
 ```
+
