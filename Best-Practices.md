@@ -7,7 +7,7 @@ This page identifies several best practices for using Prospecto in your applicat
 5. [Apply a View to Create Persistent Entities] (#apply-a-view-to-create-persistent-entities)
 6. [Apply a View to Update Persistent Entities] (#apply-a-view-to-update-persistent-entities)
 
-### Declare View Templates as Interface Constants
+## Declare View Templates as Interface Constants
 
 View templates are immutable after construction. This allows them to be stored as static final references in your code.  A best practice is to declare your view templates as interface constants.
 
@@ -30,7 +30,7 @@ public interface LeagueViews {
 }
 ```
 
-### Use Views in Service Tier Interfaces
+## Use Views in Service Tier Interfaces
 
 In a typical Java web application that presents a RESTful API, a resource method is invoked when an HTTP request is received for a specific resource path. The resource method delegates most of the work to a service interface method.
 
@@ -59,7 +59,7 @@ public interface LeagueService {
 
 Notice that this interface does not expose any of the domain model's entity types to a caller. Instead all information about the domain model is exchanged using `View` instances. Using this fully encapsulated approach ensures that your web tier cannot become inappropriately coupled to domain model details. Your web clients only know the structure and details of the views you choose to expose.
 
-### Defer Textual Representations to the Web Tier
+## Defer Textual Representations to the Web Tier
 
 In the web tier, you can use Prospecto's bundled JAX-RS ``MessageBodyWriter` implementations to transparently transform your `View` instances to and from the textual representation format preferred by your client. 
 
@@ -136,7 +136,7 @@ The `postLeague` and `putLeague` methods both accept a `View` parameter. JAX-RS 
 
 Note that each of the resource methods is really just doing simple adaptation between your web client and your service interface. This is not accidental. By adopting Prospecto views as the means of conveying model information to and from your client, you've fully adopted the "View" in "MVC", and these resource methods are now simply providing a part of the "Control" function.
 
-### Use a CDI Producer to Create the View Context
+## Use a CDI Producer to Create the View Context
 
 Prospecto's `ViewContext` provides most of the hooks needed to customize its view generation and view application behaviors. Creating and configuring it in a CDI producer method makes it easy to inject the view context everywhere you need it.
 
@@ -160,7 +160,7 @@ public class ViewContextProducerBean {
 Note that our producer method is annotated as `@ApplicationScoped`. This will cause CDI to invoke the `newContext` method
 no more than once, and to inject the same context instance into every injection point that requires it.
 
-### Apply a View to Create Persistent Entities
+## Apply a View to Create Persistent Entities
 
 Prospecto can use a `View` to create a persistent model entity.  Your client merely submits a textual representation of a view that contains at least the minimal information needed to create the model entity, and Prospecto along with your persistence framework can do the rest.
 
@@ -205,7 +205,7 @@ If we wish we can allow the client to also specify conferences for the league in
 
 It should be noted that if you're using `@GeneratedValue` for the `@Id` attribute of your entity type, you'll want to flush the entity manager's state before calling `getId` on the entity to return the ID of the new entity.
 
-### Apply a View to Update Persistent Entities
+## Apply a View to Update Persistent Entities
 
 Prospecto can also use a `View` to update a persistent model entity.  Typically, your client will retrieve the entity using a GET request, modify its content in some way, and then use a PUT request to save the resulting state of the entity.
 
