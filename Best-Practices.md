@@ -10,10 +10,10 @@ Here's an interface containing the league detail view we developed in [Getting S
 public interface LeagueViews {
 
   ViewTemplate LEAGUE_DETAIL = ViewTemplateBuilderProducer
-      .object("league", League.class)
+      .object(League.class)
           .value("id")
           .value("name")
-          .arrayOfObjects("conferences", "conference", Conference.class)
+          .arrayOfObjects("conferences", Conference.class)
               .value("id")
               .value("name")
           .end()
