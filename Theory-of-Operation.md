@@ -19,11 +19,9 @@ When generating the textual representation of a `View`, a `ViewWriter` reads the
 
 ### How are Views Generated?
 
-The implementation of `ViewTemplate.generateView` method performs a depth-first traversal of the template's view node tree to produce a view generator. The generator is a derivative tree structure, in which each of the nodes is a `ViewEventGenerator`, which can be evaluated to produce zero or more view events. The generator node types correspond roughly to the view node types.
+The implementation of `ViewTemplate.generateView` performs a depth-first traversal of the template's view node tree to produce a view generator. The generator is a derivative tree structure, in which each of the nodes is a `ViewEventGenerator`, which can be evaluated in the context of a model object to produce zero or more view events. The generator node types correspond roughly to the view node types.
 
-`ValueNode` produces a `ValueGenerator` that, when evaluated, emits a single event of `VALUE` type containing an extracted model property value.  The view context's `ViewNodePropertyInterceptor` instances are consulted in order, invoking the
-`valueToExtract` method on each interceptor. The first interceptor receives the value retrieved from the model using the
-node's configured accessor. Subsequent interceptors receive the value returned by the previous interceptor. When all interceptors have been consulted the final value is what is composed in the emitted `VALUE` event.
+`ValueNode` produces a `ValueGenerator` that, when evaluated, emits a single event of `VALUE` type containing an extracted model property value. The model property value is retrieved from the model using `ValueNode.getValue`.  The view context's `ViewNodePropertyInterceptor` instances are then consulted in order, invoking the `valueToExtract` method on each interceptor. The first interceptor receives the value retrieved from the model. Subsequent interceptors receive the value returned by the previous interceptor. When all interceptors have been consulted, the final value is what is placed into the emitted `VALUE` event.
 
 `MetaNode` produces a `MetaGenerator` that when evaluated invokes the node's `MetadataHandler` to produce the metadata 
 value and then emits a single event of `META` type containing the produced value.
