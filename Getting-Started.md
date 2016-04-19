@@ -1,3 +1,13 @@
+This section shows how to get started using Prospecto. 
+
+In the interest of keeping the examples as simple as possible, we'll avoid any using any frameworks other than Prospecto itself -- just POJOs, some JSON, some XML, and a little bit of imperative Java code to glue it all together.
+
+* [Domain Model] (#domain-model)
+* [A Simple View Template] (#a-simple-view-template)
+* [Generating a View from a Template] (#generating-a-view-from-a-template)
+
+### Domain Model
+
 Our domain model has a `League` object that represents a sports league.  A 
 `League` is a POJO with just a few of properties.
 
