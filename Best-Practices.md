@@ -282,7 +282,7 @@ directive to allow only READ access to such properties.
 TODO:
 * example with array of objects template
 * service method
-** query to count the number of objects that could go in the array
-** query to fetch some of the objects using a caller specified offset and limit
-** view envelope properties are set to indicate the offset and total number of records
+  * query to count the number of objects that could go in the array
+  * query to fetch some of the objects using a caller specified offset and limit
+  * view envelope properties are set to indicate the offset and total number of records
 * resource method has query parameters for offset and limit
