@@ -23,7 +23,7 @@ public interface LeagueViews {
 }
 ```
 
-### Use Views in the Service Tier Interfaces
+### Use Views in Service Tier Interfaces
 
 In a typical Java web application that presents a RESTful API, a resource method is invoked when an HTTP request is received for a specific resource path. The resource method delegates most of the work to a service interface method.
 
