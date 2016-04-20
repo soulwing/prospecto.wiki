@@ -6,3 +6,4 @@ This is the place to find documentation on how to use Prospecto.
 * [Why Prospecto?] (Why-Prospecto%3F)
 * [Getting Started] (getting-started)
 * [Best Practices] (best-practices)
+* [API Javadocs] (/prospecto-api/apidocs)
