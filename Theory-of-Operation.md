@@ -23,7 +23,7 @@ The implementation of `ViewTemplate.generateView` performs a depth-first travers
 
 View generation is performed by evaluating the root generator node to generate a list of events. Every non-leaf generator node (including the root) generates a structure (e.g. an object or an array), and has a list of children, each of which is another generator node. Leaf generator nodes represent simple values and have no children.
 
-![Figure 1: View Generation] (figures/View-Generation.png)
+[![Figure 1: View Generation] (figures/View-Generation.png)] (figures/View-Generation.pdf)
 
 When the root generator node is evaluated, it emits an appropriate `BEGIN` event. If the root generator node is associated with an object node in the view tree, a `DISCRIMINATOR` event is emitted if needed. The node then evaluates each of its children in order, passing each event emitted by a child into the view. Interior (non-leaf) nodes behave in the same manner as the root node, except that the interior node's own events and the events emitted by its children are passed back to the calling generator node (i.e. back towards the root of the generator tree). Leaf nodes have no children. A leaf node emits a single event of `VALUE` or `META` type or nothing at all. 
 
