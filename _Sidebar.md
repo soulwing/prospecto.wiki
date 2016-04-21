@@ -2,4 +2,11 @@
 
 [Why Prospecto?] (Why-Prospecto%3F)
 
+[Getting Started] (Getting-Started)
+
+[Best Practices] (Best-Practices)
+
+[Theory of Operation] (Theory-of-Operation)
+
 [API Javadocs] (http://soulwing.github.io/prospecto/prospecto-api/apidocs/)
+
