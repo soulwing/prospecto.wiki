@@ -63,3 +63,10 @@ The fundamental problem with this approach is that the DTOs end up looking like 
 The very nature and purpose of DTOs imposes a significant source of overhead to every change in the domain model. For each domain model class and its corresponding DTO, there must exist code to transfer properties to and from the DTO while properly maintaining relationships between model instances. Such code must have rigorous testing because of its error prone nature. Lastly, it is quite difficult to generalize the necessary code in a manner that honors the principle that classes should be closed for modification but open for extension.
 
 ## Why Not Text Templating?
+
+Using a text templating toolkit such as [Velocity] (http://velocity.apache.org) is a straightforward way to generate a view for a model object, but it does suffer from a few drawbacks.
+
+1. It can produce a view, but it offers no help in "consuming" a view to update your model.
+2. If you want to produce more than one textual representation, you need a different template for each representation. Having multiple templates for the same conceptual view can be a bit of maintenance challenge &mdash; there's apt to be some occasional divergence between the two different representations.
+3. There's no way to test your views apart from parsing the resulting representation.
+
