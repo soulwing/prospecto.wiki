@@ -14,7 +14,7 @@ A `View` is essentially just a sequence of events that describe the structure an
 
 In addition to having one of these types, each view event can have a name, namespace, and value.
 
-A view can be generated from a _view template_. The `ViewTemplate` interface has `generateView` method that takes a model object and a `ViewContext` as parameters. The generated view contains the model values that were extracted from subject model.
+A view can be generated from a _view template_. The `ViewTemplate` interface has a `generateView` method that takes a model object and a `ViewContext` as parameters. The generated view contains the model values that were extracted from subject model.
 
 ![Figure: View Generation] (figures/View-Generation.png)
 
