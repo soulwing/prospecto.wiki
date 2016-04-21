@@ -18,9 +18,9 @@ A view can be generated from a _view template_. The `ViewTemplate` interface has
 
 ![Figure: View Generation] (figures/View-Generation.png)
 
-A view is transformed into a textual representation using a `ViewWriter`. A view writer is obtained from a `ViewWriterFactory` by providing a view instance and a target output stream. When generating the textual representation of a `View`, the built-in view writer implementations read the view's event stream and makes the corresponding calls on a JSON-P generator or XML stream writer.  
+A view is transformed into a textual representation using a `ViewWriter`. A view writer is obtained from a `ViewWriterFactory` by providing a view instance and a target output stream. When generating the textual representation of a `View`, the built-in view writer implementations read the view's event stream and make the corresponding calls on a JSON-P generator or XML stream writer.  
 
-A view can also be obtained from a `ViewReader`. The built-in reader implementations read a view by responding to the events of a JSON-P parser or XML stream reader and emitting the creating the corresponding `View` event(s).
+A view can also be obtained from a `ViewReader`. The built-in reader implementations read a view by responding to the events of a JSON-P parser or XML stream reader and emitting the corresponding `View` events.
 
 ![Figure: View Application] (figures/View-Application.png)
 
