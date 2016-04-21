@@ -1,4 +1,4 @@
-Prospecto is a toolkit for producing textual views of the information in the domain model of a Java application.  
+Prospecto is a framework for producing textual views of the information in the domain model of a Java application.  
 
 Using Prospecto, you write _view templates_ in Java using a fluent builder API to describe the model objects and properties to include in a view.  You can then use your templates to generate views which Prospecto can easily transform into JSON, XML, and practically any other structured representation format. ASN.1 anyone?
 
