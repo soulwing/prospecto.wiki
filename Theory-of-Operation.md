@@ -19,7 +19,7 @@ When generating the textual representation of a `View`, a `ViewWriter` reads the
 
 ### How are Views Generated?
 
-The implementation of `ViewTemplate.generateView` performs a depth-first traversal of the template's view node tree to produce a view generator. The generator is a derivative tree structure, in which each of the nodes is a `ViewEventGenerator`, which can be evaluated in the context of a model object to produce zero or more view events. The generator node types correspond roughly to the view node types.
+The implementation of `ViewTemplate.generateView` performs a depth-first traversal of the template's view node tree to produce a view generator. The generator is a derivative tree structure, in which each of the nodes is a _view event generator_, which can be evaluated in the context of a model object to produce zero or more view events. The generator node types correspond roughly to the view node types.
 
 View generation is performed by evaluating the root generator node to generate a list of events. Every non-leaf generator node (including the root) generates a structure (e.g. an object or an array), and has a list of children, each of which is another generator node. Leaf generator nodes represent simple values and have no children.
 
