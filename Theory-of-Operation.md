@@ -26,7 +26,7 @@ A view can also be obtained from a `ViewReader`. The built-in reader implementat
 
 The `ViewTemplate` has a `generateApplicator` interface that takes a view (typically created by a `ViewReader`) as well as a `ViewContext`.  The resulting `ViewApplicator` can be used to either update an existing model instance or create an new model instance. The model type updated or created is of the type specified in the root of the source view template.
 
-As shown in the figures, in a typical web application that uses Prospecto to expose a web services API, views are generated and applied in the service tier, while textual representations are written and read in the web tier.
+As shown in the figures, a typical web application that uses Prospecto to expose a web services API, generates and applies views in the service tier, while textual representations are written and read in the web tier.
 
 ### How are Views Generated?
 
