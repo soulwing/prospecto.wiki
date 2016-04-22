@@ -88,21 +88,12 @@ In keeping with a well-factored three-tier architecture, our resource method sim
 ```
 public interface LeagueService {
 
-  /**
-   * Creates a new persistent league instance.
-   * @param leagueDetails view containing the details of the league
-   *    to be created
-   * @return persistent identifier of the newly created league
-   * @throws EntityInputException if the specified {@code leagueDetails}
-   *    view does not meet the expectations of the
-   *    {@link LeagueViews.LEAGUE_DETAILS} view template
-   */
   Object createLeague(View leagueDetails) throws EntityInputException;
 
 }
 ```
 
-As described in the Javadoc for the `createLeague` method, it is expecting a view that is structurally and syntactically consistent with the `LEAGUE_DETAILS` view template. If the client gives us something that doesn't look like a league, the service method will throw `EntityInputException` which the resource method catches and in turn throws a JAX-RS exception that will cause the client to receive a 400 (Bad Request) response status.  If you prefer, the `catch` block in the resource method could return a `Response` object that specifies that status.
+The `createLeague` method is expecting a view that is structurally and syntactically consistent with the `LEAGUE_DETAILS` view template. If the client gives us something that doesn't look like a league, the service method will throw `EntityInputException` which the resource method catches and in turn throws a JAX-RS exception that will cause the client to receive a 400 (Bad Request) response status.  If you prefer, the `catch` block in the resource method could return a `Response` object that specifies that status.
 
 Implementing the service method is easy, because JPA and Prospecto do all of the heavy lifting. All we have to do is coordinate their actions.
 
@@ -171,11 +162,6 @@ Because of the `@Produces` annotation on our resource class, the JAX-RS runtime 
 We add the `findLeagueById` method to the `LeagueService` interface.
 
 ```
-  /**
-   * Retrieves a league using its persistent identifier.
-   * @param id identifier of the subject league
-   * @return a view containing the details of the league
-   */
   View findLeagueById(UUID id) throws NoSuchEntityException;
 ```
 
@@ -228,19 +214,6 @@ Our resource method takes a view representing the updated details of the league 
 We add the `updateLeague` method to our service interface.
 
 ```
-  /**
-   * Updates an existing persistent league instance.
-   * @param id persistent identifier of league to update
-   * @param leagueDetails view containing details that will be used
-   *    to replace the existing properties of the league
-   * @return view containing the new persistent state of the league
-   * @throws NoSuchEntityException if there exists on league with the
-   *    given identifier
-   * @throws EntityInputException if the specified {@code leagueDetails}
-   *    view does not meet the expectations of the
-   *    {@link LeagueViews.LEAGUE_DETAILS} view template
-   * @throws UpdateConflictException if an optimistic lock conflict occurs
-   */
   View updateLeague(UUID id, View leagueDetails) throws NoSuchEntityException,
       EntityInputException, UpdateConflictException;
 ```
