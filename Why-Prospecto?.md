@@ -10,7 +10,7 @@ Chances are quite good, if you've ever written a Java web application to expose 
 
 Many RESTful APIs produce views of the domain model for a client using a marshaling technology such as the Java API for XML Binding (JAXB) or the Jackson JSON Object Mapper. When using this approach, domain model classes are annotated to help the framework understand the structure of the XML or JSON that is to be produced. This works reasonably well in relatively small domain model. But it is often difficult to control in a complex object model, and it can thus lead to compromises in the model in order to handle limitations of the marshaller.
 
-Let's look at a simple example from our demo domain.  Our domain model consists of both a `League` and a `Conference`.  The `League` type has bi-directional one-to-many association with the `Conference` type; i.e. a league has a set of member conferences, and a conference has a reference back to its league. 
+Let's look at a simple example from our demo domain.  Our domain model consists of both a `League` and a `Division`.  The `League` type has bi-directional one-to-many association with the `Division` type; i.e. a league has a set of member divisions, and a division has a reference back to its league. 
 
 Here's what these classes might look like, with JAXB annotations for XML marshaling.
 
@@ -19,17 +19,17 @@ Here's what these classes might look like, with JAXB annotations for XML marshal
 public class League {
   private UUID id;
   private String name;
-  private Set<Conference> conferences = new LinkedHashSet<>();
+  private Set<Division> divisions = new LinkedHashSet<>();
 
   public UUID getId() { return id; }
   public void setId(UUID id) { return this.id; }
   public String getName() { return name; }
   public void setName(String name) { this.name = name; }
-  public Set<Conference> getConferences() { return conferences; }
-  public void setConferences(Set<Conference> conferences) { this.conferences = conferences; }  
+  public Set<Division> getDivisions() { return divisions; }
+  public void setDivisions(Set<Division> divisions) { this.divisions = divisions; }  
 }
 
-public class Conference {
+public class Division {
   private UUID id;
   private String name;
   private League league;
@@ -45,8 +45,8 @@ public class Conference {
 }
 ```
 
-We could easily use a JAXB marshaller to produce an XML representation of a `League`. Note the because our object graph has a cycle, we've annotated the `league` property of `Conference` using `@XmlTransient`, so that JAXB won't try to follow this path in the graph.  That's great for an XML representation of a `League` but what if we also want to be able to produce an 
-XML representation of a `Conference` -- we can't include any information about its conference. That sucks.
+We could easily use a JAXB marshaller to produce an XML representation of a `League`. Note the because our object graph has a cycle, we've annotated the `league` property of `Division` using `@XmlTransient`, so that JAXB won't try to follow this path in the graph.  That's great for an XML representation of a `League` but what if we also want to be able to produce an 
+XML representation of a `Division` -- we can't include any information about its division. That sucks.
 
 The Jackson JSON Object Mapper provides a slightly better solution for this particular problem. Using the `@JsonView` annotation, object properties can be associated with a logical view, offering a finer-grained control than `@XmlTransient` (or `@JsonTransient`).
 
