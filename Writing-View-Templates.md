@@ -143,12 +143,14 @@ After the league instance has been created, we initialize its `id` and `version`
 
 If the input view is not consistent with the template, Prospecto will throw a `ViewInputException` runtime exception.  Similarly, if any of the integrity constraints of the `League` entity are not satisfied, the JPA provider will throw a `PersistenceException`.  We catch either of these exception and throw the (checked) `EntityInputException` defined in our service API. Changing to a checked exception will allow the exception to be propagated back to our resource method without getting trapped by any of the proxies that might wrap our service bean.
 
+> *What is this `ViewContext`?
+> One of the components injected into our service bean is a `ViewContext`. In Prospecto, the view context is the central point for customizing and extending Prospecto. As discussed in [Best Practices] (Best-Practices#use-a-cdi-producer-to-create-the-view-context), we typically use a CDI _producer_ method to create an application-scoped view context. We'll get to that later.
+
 ### Retrieving a League
 
 Writing a resource method and service method to retrieve an existing `League` instance is quite easy.
 
 {TBD-work in progress}
-
 
 
 
