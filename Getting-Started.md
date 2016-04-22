@@ -122,7 +122,7 @@ Using an instance of `League` and our template, we can generate a
 ```
 League league = new League();
 league.setId(UUID.randomUuid());
-league.setName("NCAA Softball");
+league.setName("Dixie Softball");
 
 Division angelsDivision = new Division();
 angelsDivision.setId(UUID.randomUuid());
