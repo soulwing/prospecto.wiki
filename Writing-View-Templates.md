@@ -102,7 +102,7 @@ public interface LeagueService {
 }
 ```
 
-As described in the Javadoc for the `createLeague` method, it is expecting a view that is structurally and syntactically consistent with the `LEAGUE_DETAILS` view template. If the client gives us something that doesn't look like a league, the service method will throw `EntityInputException` which the resource method catches and uses to throw a JAX-RS exception that will cause the client to receive a `400 Bad Request` response status.  If you prefer, the `catch` block in the resource method could return a `Response` object that specifies that status.
+As described in the Javadoc for the `createLeague` method, it is expecting a view that is structurally and syntactically consistent with the `LEAGUE_DETAILS` view template. If the client gives us something that doesn't look like a league, the service method will throw `EntityInputException` which the resource method catches and in turn throws a JAX-RS exception that will cause the client to receive a 400 (Bad Request) response status.  If you prefer, the `catch` block in the resource method could return a `Response` object that specifies that status.
 
 Implementing the service method is easy, because JPA and Prospecto do all of the heavy lifting. All we have to do is coordinate their actions.
 
@@ -198,4 +198,4 @@ Implementing the service method is almost trivial.
 
 In this implementation, we simply use the entity manager's `find` method directly. Later, we may wish to change this code so that it uses a query, so that we can fetch associations that will be needed when generating the view. This will avoid making a lot of round trips to the database for lazy fetches.
 
-If the requested league isn't found, we throw our own (checked) NoSuchEntityException to notify the caller. In the resource method we catch this and translate it so that JAX-RS will return a 404 Not Found response to the client.
+If the requested league isn't found, we throw our own (checked) NoSuchEntityException to notify the caller. In the resource method we catch this and translate it so that JAX-RS will return a 404 (Not Found) response to the client.
