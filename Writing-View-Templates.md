@@ -20,7 +20,7 @@ When designing view templates, you need to think about how you want to use them 
 
 Of course, there's a relationship between what you expose in your web service API and how you imagine a client interacting with the API. For our domain model, let's imagine that someone is going to write a slick web application for managing youth sports leagues, using a single-page app framework such as AngularJS. Our job is to write a great backend using Java EE that makes it easy for the front-end application developer to provide a great UI.
 
-### Creating and Retrieving a League
+### Creating a League
 
 A web application for managing youth sports leagues would almost certainly have an interaction for creating a new league, probably as part of a "getting started" interaction. In our domain model, one of the simplest objects is the `League`, and it provides a natural starting point for building out some instances of a model, because it is a dependency for many of the other entity types in the model. The only information we really need in order to create a `League` is a name for the league. 
 
@@ -36,6 +36,7 @@ public interface LeagueViews {
           .value("name")
           .end()
       .build();
+
 }
 ```
 
@@ -78,7 +79,9 @@ public class LeagueResource {
 }
 ```
 
-The `postLeague` method takes a `View` as a parameter. Because the resource class declares that it `@Consumes` the `application/json` media type, when a POST request comes in to the `/leagues` path, the JAX-RS runtime will try to enlist a `MessageBodyReader` that can read an instance of the `View` type from an `application/json` request body. Conveniently, the Prospecto runtime registers an appropriate provider that can do exactly that.
+The `postLeague` method takes a `View` as a parameter. Because of the `@Consumes` annotation on the resource class, when a POST request comes in to the `/leagues` path, the JAX-RS runtime will try to enlist a `MessageBodyReader` that can read an instance of the `View` type from an `application/json` request body. Conveniently, the Prospecto runtime registers an appropriate provider that can do exactly that.
+
+When a league has been successfully created, we follow the REST convention of simply returning a URL for the newly created resource.  We use the `UriInfo` object provided to our resource method by JAX-RS to construct an absolute path for the league resource. Later, we'll make a resource that will answer GET and PUT requests for that path.
 
 In keeping with a well-factored three-tier architecture, our resource method simply delegates the creation request to an injected `LeagueService`.
 
@@ -98,6 +101,53 @@ public interface LeagueService {
 
 }
 ```
+
+As described in the Javadoc for the `createLeague` method, it is expecting a view that is structurally and syntactically consistent with the `LEAGUE_DETAILS` view template. If the client gives us something that doesn't look like a league, the service method will throw `EntityInputException` which the resource method catches and uses to throw a JAX-RS exception that will cause the client to receive a `400 Bad Request` response status.  If you prefer, the `catch` block in the resource method could return a `Response` object that specifies that status.
+
+Implementing the service method is easy, because JPA and Prospecto do all of the heavy lifting. All we have to do is coordinate their actions.
+
+```
+@ApplicationScoped
+@Transactional
+public class LeagueServiceBean implements LeagueService {
+
+  @PersistenceContext
+  private EntityManager entityManager;
+
+  @Inject
+  private ViewContext viewContext;
+
+  public Object createLeague(View leagueDetails)
+     throws EntityInputException {
+    try {
+      League league = (League) LeagueViews.LEAGUE_DETAILS
+          .createApplicator(view, viewContext).create();
+      
+      league.setId(UUID.randomUuid());
+      league.setVersion(0L);
+      entityManager.persist(league);
+      entityManager.flush();
+      return league.getId();
+    }
+    catch (ViewInputException | PersistenceException ex) {
+      throw new EntityInputException(ex);
+    }
+  }
+
+}
+```
+
+In the service method, we use the `LEAGUE_DETAILS` template to create a `ViewApplicator`. We can use an applicator to either create or update an instance of the model type represented by a template. In this case, the applicator will create a `League` instance and inject the properties from the `leagueDetails` view into it. As we'll see shortly, the applicator can actually do a lot more than inject simple property values &mdash; it can transitively build out and/or update whole object graphs.
+
+After the league instance has been created, we initialize its `id` and `version` attributes, and then let JPA put it into the database. We flush the entity manager's state so that any automatically generated column values will be visible to our method and so that integrity constraints will be validated in context in which we can catch them and report them back to the caller.
+
+If the input view is not consistent with the template, Prospecto will throw a `ViewInputException` runtime exception.  Similarly, if any of the integrity constraints of the `League` entity are not satisfied, the JPA provider will throw a `PersistenceException`.  We catch either of these exception and throw the (checked) `EntityInputException` defined in our service API. Changing to a checked exception will allow the exception to be propagated back to our resource method without getting trapped by any of the proxies that might wrap our service bean.
+
+### Retrieving a League
+
+Writing a resource method and service method to retrieve an existing `League` instance is quite easy.
+
+{TBD-work in progress}
 
 
 
