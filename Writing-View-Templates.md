@@ -20,10 +20,11 @@ When designing view templates, you need to think about how you want to use them 
 
 Of course, there's a relationship between what you expose in your web service API and how you imagine a client interacting with the API. For our domain model, let's imagine that someone is going to write a slick web application for managing youth sports leagues, using a single-page app framework such as AngularJS. Our job is to write a great backend using Java EE that makes it easy for the front-end application developer to provide a great UI.
 
+### Creating and Retrieving a League
+
 A web application for managing youth sports leagues would almost certainly have an interaction for creating a new league, probably as part of a "getting started" interaction. In our domain model, one of the simplest objects is the `League`, and it provides a natural starting point for building out some instances of a model, because it is a dependency for many of the other entity types in the model. The only information we really need in order to create a `League` is a name for the league. 
 
 You can imagine the UI asking the user to provide the name for the league. When the user clicks OK, the application will make a POST request to the backend web service to create the league. After the league has been created, the client will later want to fetch the details of the league using a GET request. Let's start with a really simple template with just enough information to support creating a league and retrieving its basic attributes.
-
 
 ```
 public interface LeagueViews {
@@ -38,9 +39,9 @@ public interface LeagueViews {
 }
 ```
 
-As described in [Best Practices] (Best-Practices#declare-view-templates-as-interface-constants), we declare our view template as an interface constant. Templates are immutable after they are constructed and making them static constants underscores the idea that they are merely declarations of what goes into a view.
+As described in [Best Practices] (Best-Practices#declare-view-templates-as-interface-constants), we declare our view template as an interface constant. Templates are immutable after they are constructed, so making them static constants underscores the idea that they are merely declarations of what goes into a view.
 
-The template says that a league details view is an object (think JSON here) that has three properties: an `id`, a `version`, and a `name`. By including the ID and the version needed by JPA, we can use the same template to create, retrieve, and update a league.
+The template says that the league details view is an object (think JSON here) that has three properties: an `id`, a `version`, and a `name`. By including the ID and the version needed by JPA, we can use the same template to create, retrieve, and update a league.
 
 We want a client to be able to create a persistent `League` instance using a POST request with a body that includes a name. Since our template can be represented as a simple JSON object, we tell the application developer to send us a POST request that contains an object with just the `name` attribute.
 
@@ -50,9 +51,53 @@ We want a client to be able to create a persistent `League` instance using a POS
 
 This JSON object is consistent with our `LEAGUE_DETAIL` template. Even though it doesn't specify all of the properties, Prospecto will be happy to use it create a new instance of a `League`.
 
-We can write a JAX-RS resource method to create a l
+We can easily write a JAX-RS resource method to create a `League`.
 
+```
+@Path("/leagues")
+@Produces("application/json")
+@Consumes("application/json")
+public class LeagueResource {
 
+  @Inject
+  private LeagueService leagueService;
+
+  @POST
+  public Response postLeague(View leagueDetails, @Context UriInfo uriInfo) 
+      throws EntityInputException {
+    try {
+      Object id = leagueService.createLeague(leagueDetails);
+      URI location = uriInfo.getRequestUriBuilder().path("{id}").build(id);
+      return Response.created(location).build();
+    }
+    catch (EntityInputException ex) {
+      throw new BadRequestException(ex);
+    }
+  }
+
+}
+```
+
+The `postLeague` method takes a `View` as a parameter. Because the resource class declares that it `@Consumes` the `application/json` media type, when a POST request comes in to the `/leagues` path, the JAX-RS runtime will try to enlist a `MessageBodyReader` that can read an instance of the `View` type from an `application/json` request body. Conveniently, the Prospecto runtime registers an appropriate provider that can do exactly that.
+
+In keeping with a well-factored three-tier architecture, our resource method simply delegates the creation request to an injected `LeagueService`.
+
+```
+public interface LeagueService {
+
+  /**
+   * Creates a new persistent league instance.
+   * @param leagueDetails view containing the details of the league
+   *    to be created
+   * @return persistent identifier of the newly created league
+   * @throws EntityInputException if the specified {@code leagueDetails}
+   *    view does not meet the expectations of the
+   *    {@link LeagueViews.LEAGUE_DETAILS} view template
+   */
+  Object createLeague(View leagueDetails) throws EntityInputException;
+
+}
+```
 
 
 
