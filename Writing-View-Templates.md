@@ -2,7 +2,7 @@ This section describes the various features of view templates that you can use i
 
 Even though we're focused on RESTful web services in the examples, what is described here applies equally well to other uses of Prospecto.
 
-### Domain Model
+## Domain Model
 
 In order to illustrate all of the features of view templates, We'll need to expand the small domain model we used in [Getting Started] (Getting-Started). We'll continue on the theme of a model for youth sports leagues, with additional details to represent teams, players, parents, coaches, etc. The UML diagram below shows the principal entity types in the model and their relationships and attributes. There are a number of value types used in the model that are not shown in the UML diagram. We'll see these types in more detail as we encounter them in making view templates. 
 
@@ -14,7 +14,7 @@ Also, while not shown in the model, every one of our entity types will have a pe
 
 You can probably imagine what the Java implementation of this domain model will look like, replete with JPA annotations. If not, feel free to look at the implementation in the [demo] (/soulwing/prospecto/tree/master/prospecto-demo-jaxrs/src/main/java/org/soulwing/prospecto/demo/jaxrs/domain).
 
-### View Templates and CRUD Operations
+## Using View Templates for Basic CRUD Operations
 
 When designing view templates, you need to think about how you want to use them to implement _create_, _retrieve_, _update_, and _delete_ (CRUD) operations via REST resource methods. What you include in a particular view template determines what facets of the domain model are exposed to a client via a resource method that returns or accepts a textual representation derived from that template.
 
@@ -199,3 +199,5 @@ Implementing the service method is almost trivial.
 In this implementation, we simply use the entity manager's `find` method directly. Later, we may wish to change this code so that it uses a query, so that we can fetch associations that will be needed when generating the view. This will avoid making a lot of round trips to the database for lazy fetches.
 
 If the requested league isn't found, we throw our own (checked) `NoSuchEntityException` to notify the caller. In the resource method we catch this and translate it so that JAX-RS will return a 404 (Not Found) response to the client.
+
+### 
