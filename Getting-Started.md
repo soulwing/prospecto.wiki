@@ -15,23 +15,23 @@ Our domain model has a `League` object that represents a sports league.  A
 public class League {
   private UUID id;
   private String name;
-  private Set<Conference> conferences = new LinkedHashSet<>();
+  private Set<Division> divisions = new LinkedHashSet<>();
   
   public UUID getId() { return id; }  
   public void setId(UUID id) { this.id = id; }
   public String getName() { return name; }
   public void setName(String name) { this.name = name; }  
-  public Set<Conference> getConferences() { return conferences; }
+  public Set<Division> getDivisions() { return divisions; }
   
 }
 ```
 
-A `League` as a one-to-many association to `Conference`.  Let's suppose for
-now that a conference just has an id and a name and a reference back to its
+A `League` as a one-to-many association to `Division`.  Let's suppose for
+now that a division just has an id and a name and a reference back to its
 `League`.
 
 ```
-public class Conference {
+public class Division {
   private UUID id;
   private String name;
   private League league;
@@ -46,22 +46,22 @@ public class Conference {
 }
 ```
 
-If we had an instance of `League` with a couple of associated `Conference`
+If we had an instance of `League` with a couple of associated `Division`
 instances, and we wanted to produce a JSON representation of it, we might
 want the JSON to look something like the following.
 
 ```
 {
   "id":"6c48b5b6-04b6-11e6-a3b7-53a6bfbe9ea9",
-  "name":"NCAA Softball",
-  "conferences":[
+  "name":"Dixie Softball",
+  "divisions":[
     {
       "id":"74bc7ef8-04b6-11e6-9845-53c2208b3d58",
-      "name":"Southeastern Conference"
+      "name":"Angels"
     },
     {
       "id":"84394e06-04b6-11e6-b845-a3dad8d7aea9",
-      "name":"Atlantic Coast Conference"
+      "name":"Ponytails"
     }
   ]
 }
@@ -72,17 +72,17 @@ Similarly, we might want an XML representation to look something like this:
 ```
 <league>
   <id>6c48b5b6-04b6-11e6-a3b7-53a6bfbe9ea9</id>
-  <name>NCAA Softball</name>
-  <conferences>
-    <conference>
+  <name>Dixie Softball</name>
+  <divisions>
+    <division>
       <id>74bc7ef8-04b6-11e6-9845-53c2208b3d58</id>
-      <name>Southeastern Conference</name>
-    </conference>
-    <conference>
+      <name>Angels</name>
+    </division>
+    <division>
       <id>84394e06-04b6-11e6-b845-a3dad8d7aea9</id>
-      <name>Atlantic Coast Conference</name>
-    </conference>
-  </conferences>
+      <name>Ponytails</name>
+    </division>
+  </divisions>
 </league>
 ```
 
@@ -98,7 +98,7 @@ ViewTemplate leagueDetail = ViewTemplateBuilderProducer
   .object(League.class)
       .value("id")
       .value("name")
-      .arrayOfObjects("conferences", Conference.class)
+      .arrayOfObjects("divisions", Division.class)
           .value("id")
           .value("name")
           .end()  
@@ -112,7 +112,7 @@ used to obtain a template builder.  In this example, we used the `object`
 method to get a builder for a template whose root is a single object of 
 `League` type.  As you can see, our `leagueDetail` template includes the 
 `id` and `name` properties of the subject league, and an array which will 
-include the details for each conference in the league.
+include the details for each division in the league.
 
 ### Generating a View from a Template
 
@@ -124,15 +124,15 @@ League league = new League();
 league.setId(UUID.randomUuid());
 league.setName("NCAA Softball");
 
-Conference secConference = new Conference();
-secConference.setId(UUID.randomUuid());
-secConference.setName("Southeastern Conference");
-league.getConferences().add(secConference);
+Division angelsDivision = new Division();
+angelsDivision.setId(UUID.randomUuid());
+angelsDivision.setName("Angels");
+league.getDivisions().add(angelsDivision);
 
-Conference accConference = new Conference();
-accConference.setId(UUID.randomUuid());
-accConference.setName("Atlantic Coast Conference");
-league.getConferences().add(accConference);
+Division ponytailsDivision = new Division();
+ponytailsDivision.setId(UUID.randomUuid());
+ponytailsDivision.setName("Ponytails");
+league.getDivisions().add(ponytailsDivision);
 
 ViewContext context = ViewContextProducer.newContext();
 View leagueView = leagueDetail.generateView(league, context);
