@@ -200,4 +200,29 @@ In this implementation, we simply use the entity manager's `find` method directl
 
 If the requested league isn't found, we throw our own (checked) `NoSuchEntityException` to notify the caller. In the resource method we catch this and translate it so that JAX-RS will return a 404 (Not Found) response to the client.
 
-### 
+### Updating a League
+
+With very little additional effort, we can add the ability to update a persistent league. Just as we found earlier when we implemented the _create_ operation, we'll just need to coordinate the necessary work using Prospecto and JPA.
+
+We add this resource method.
+
+```
+  @PUT
+  @Path("{id}")
+  public View putLeague(@PathParam("id") UUID id, View leagueDetails) {
+    try {
+      return leagueService.updateLeague(id, leagueDetails);
+    }
+    catch (NoSuchEntityException ex) {
+      throw new NotFoundException(ex);
+    }
+    catch (EntityInputException ex) {
+      throw new BadRequestException(ex);
+    catch (UpdateConflictException ex) {
+      throw new ClientErrorException(Response.Status.CONFLICT, ex);
+    }
+  }
+```
+
+Our resource method takes a view representing the updated details of the league and it returns a view representing the new persistent state of the league (after the update has been applied). We also need the ID of the league &mdash; even though it might actually be embedded in the view, because the view is opaque to our code we can't make any direct use of the information in it.
+
