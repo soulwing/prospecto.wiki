@@ -166,6 +166,8 @@ In our JAX-RS resource class, we add the following method.
   }
 ```
 
+Because of the `@Produces` annotation on our resource class, the JAX-RS runtime will enlist a `MessageBodyWriter` that can write a response body for a `View` instance using the `application/json` media type.  Prospecto registers message body writers for both JSON and XML for this purpose.
+
 We add the `findLeagueById` method to the `LeagueService` interface.
 
 ```
@@ -197,4 +199,3 @@ Implementing the service method is almost trivial.
 In this implementation, we simply use the entity manager's `find` method directly. Later, we may wish to change this code so that it uses a query, so that we can fetch associations that will be needed when generating the view. This will avoid making a lot of round trips to the database for lazy fetches.
 
 If the requested league isn't found, we throw our own (checked) NoSuchEntityException to notify the caller. In the resource method we catch this and translate it so that JAX-RS will return a 404 Not Found response to the client.
-
