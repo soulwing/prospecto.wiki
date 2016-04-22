@@ -81,7 +81,7 @@ public class LeagueResource {
 
 The `postLeague` method takes a `View` as a parameter. Because of the `@Consumes` annotation on the resource class, when a POST request comes in to the `/leagues` path, the JAX-RS runtime will try to enlist a `MessageBodyReader` that can read an instance of the `View` type from an `application/json` request body. Conveniently, the Prospecto runtime registers an appropriate provider that can do exactly that.
 
-When a league has been successfully created, we follow the REST convention of simply returning a URL for the newly created resource.  We use the `UriInfo` object provided to our resource method by JAX-RS to construct an absolute path for the league resource. Later, we'll make a resource that will answer GET and PUT requests for that path.
+When a league has been successfully created, we follow the REST convention of simply returning a URL for the newly created resource.  We use the `UriInfo` object provided to our resource method by JAX-RS to construct an absolute path for the league resource. Later, we'll create resource methods that will answer GET and PUT requests for that path.
 
 In keeping with a well-factored three-tier architecture, our resource method simply delegates the creation request to an injected `LeagueService`.
 
