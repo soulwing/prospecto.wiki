@@ -16,7 +16,7 @@ You can probably imagine what the Java implementation of this domain model will 
 
 ### View Templates and CRUD Operations
 
-When designing view templates, you need to think about how you want to use them to perform create, retrieve, update, delete (CRUD) operations via REST resource methods. What you include in a particular view template determines what facets of the domain model are exposed to a client via a resource method that returns or accepts a textual representation derived from that template.
+When designing view templates, you need to think about how you want to use them to implement _create_, _retrieve_, _update_, and _delete_ (CRUD) operations via REST resource methods. What you include in a particular view template determines what facets of the domain model are exposed to a client via a resource method that returns or accepts a textual representation derived from that template.
 
 Of course, there's a relationship between what you expose in your web service API and how you imagine a client interacting with the API. For our domain model, let's imagine that someone is going to write a slick web application for managing youth sports leagues, using a single-page app framework such as AngularJS. Our job is to write a great backend using Java EE that makes it easy for the front-end application developer to provide a great UI.
 
