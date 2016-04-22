@@ -1,4 +1,6 @@
-This section describes the various features of view templates that you can use in representing your domain model.
+This section describes the various features of view templates that you can use in representing your domain model. In this section, we'll assume that you want to write a Java web application that exposes a RESTful web service API to query and manipulate objects in a rich domain model. We'll show how to write the necessary view templates and how to use them in writing REST resource methods.
+
+Even though we're focused on RESTful web services in the examples, what is described here applies equally well to other uses of Prospecto.
 
 ### Domain Model
 
@@ -7,3 +9,53 @@ In order to illustrate all of the features of view templates, We'll need to expa
 [![Figure: Domain Model] (figures/Domain-Model.png)] (figures/Domain-Model.pdf)
 
 You can click on the diagram to download a PDF representation that may be easier to read.
+
+Also, while not shown in the model, every one of our entity types will have a persistent ID (an attributed named, not surprisingly, 'id' and of the Java type `UUID`) and a `version` attribute used for optimistic lock control.
+
+You can probably imagine what the Java implementation of this domain model will look like, replete with JPA annotations. If not, feel free to look at the implementation in the [demo] (/soulwing/prospecto/tree/master/prospecto-demo-jaxrs/src/main/java/org/soulwing/prospecto/demo/jaxrs/domain).
+
+### View Templates and CRUD Operations
+
+When designing view templates, you need to think about how you want to use them to perform create, retrieve, update, delete (CRUD) operations via REST resource methods. What you include in a particular view template determines what facets of the domain model are exposed to a client via a resource method that returns or accepts a textual representation derived from that template.
+
+Of course, there's a relationship between what you expose in your web service API and how you imagine a client interacting with the API. For our domain model, let's imagine that someone is going to write a slick web application for managing youth sports leagues, using a single-page app framework such as AngularJS. Our job is to write a great backend using Java EE that makes it easy for the front-end application developer to provide a great UI.
+
+A web application for managing youth sports leagues would almost certainly have an interaction for creating a new league, probably as part of a "getting started" interaction. In our domain model, one of the simplest objects is the `League`, and it provides a natural starting point for building out some instances of a model, because it is a dependency for many of the other entity types in the model. The only information we really need in order to create a `League` is a name for the league. 
+
+You can imagine the UI asking the user to provide the name for the league. When the user clicks OK, the application will make a POST request to the backend web service to create the league. After the league has been created, the client will later want to fetch the details of the league using a GET request. Let's start with a really simple template with just enough information to support creating a league and retrieving its basic attributes.
+
+
+```
+public interface LeagueViews {
+
+  ViewTemplate LEAGUE_DETAIL = ViewTemplateBuilderProducer
+      .object(League.class)
+          .value("id")
+          .value("version")
+          .value("name")
+          .end()
+      .build();
+}
+```
+
+As described in [Best Practices] (Best-Practices#declare-view-templates-as-interface-constants), we declare our view template as an interface constant. Templates are immutable after they are constructed and making them static constants underscores the idea that they are merely declarations of what goes into a view.
+
+The template says that a league details view is an object (think JSON here) that has three properties: an `id`, a `version`, and a `name`. By including the ID and the version needed by JPA, we can use the same template to create, retrieve, and update a league.
+
+We want a client to be able to create a persistent `League` instance using a POST request with a body that includes a name. Since our template can be represented as a simple JSON object, we tell the application developer to send us a POST request that contains an object with just the `name` attribute.
+
+```
+{ "name":"Dixie Softball" }
+```
+
+This JSON object is consistent with our `LEAGUE_DETAIL` template. Even though it doesn't specify all of the properties, Prospecto will be happy to use it create a new instance of a `League`.
+
+We can write a JAX-RS resource method to create a l
+
+
+
+
+
+
+
+
