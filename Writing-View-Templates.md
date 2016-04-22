@@ -218,3 +218,10 @@ We add the `updateLeague` method to our service interface.
       EntityInputException, UpdateConflictException;
 ```
 
+As reflected in the `throws` clause of the method, there are a few things that can go wrong with an update request.
+
+1. The caller could specify an ID that does not exist in the database.
+2. The caller could give us a view as input that is not consistent with our `LEAGUE_DETAILS` template.
+3. The caller may have an old version of the league details.
+
+All of 
