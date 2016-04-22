@@ -175,8 +175,6 @@ We add the `findLeagueById` method to the `LeagueService` interface.
    * Retrieves a league using its persistent identifier.
    * @param id identifier of the subject league
    * @return a view containing the details of the league
-   * @throws NoSuchEntityException if there exists on league with the
-   *    given identifier
    */
   View findLeagueById(UUID id) throws NoSuchEntityException;
 ```
@@ -218,6 +216,7 @@ We add this resource method.
     }
     catch (EntityInputException ex) {
       throw new BadRequestException(ex);
+    }
     catch (UpdateConflictException ex) {
       throw new ClientErrorException(Response.Status.CONFLICT, ex);
     }
@@ -225,4 +224,24 @@ We add this resource method.
 ```
 
 Our resource method takes a view representing the updated details of the league and it returns a view representing the new persistent state of the league (after the update has been applied). We also need the ID of the league &mdash; even though it might actually be embedded in the view, because the view is opaque to our code we can't make any direct use of the information in it.
+
+We add the `updateLeague` method to our service interface.
+
+```
+  /**
+   * Updates an existing persistent league instance.
+   * @param id persistent identifier of league to update
+   * @param leagueDetails view containing details that will be used
+   *    to replace the existing properties of the league
+   * @return view containing the new persistent state of the league
+   * @throws NoSuchEntityException if there exists on league with the
+   *    given identifier
+   * @throws EntityInputException if the specified {@code leagueDetails}
+   *    view does not meet the expectations of the
+   *    {@link LeagueViews.LEAGUE_DETAILS} view template
+   * @throws UpdateConflictException if an optimistic lock conflict occurs
+   */
+  View updateLeague(UUID id, View leagueDetails) throws NoSuchEntityException,
+      EntityInputException, UpdateConflictException;
+```
 
