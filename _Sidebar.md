@@ -4,6 +4,8 @@
 
 [Getting Started] (Getting-Started)
 
+[Writing View Templates] (Writing-View-Templates)
+
 [Best Practices] (Best-Practices)
 
 [Theory of Operation] (Theory-of-Operation)
