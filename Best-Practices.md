@@ -36,6 +36,8 @@ public interface LeagueViews {
 }
 ```
 
+There's nothing stopping you from building out templates dynamically in imperative code. It's simply better to think about your views as declarations of what will be visible in a view of your domain model.
+
 ## Use Views in Service Tier Interfaces
 
 In a typical Java web application that presents a RESTful API, a resource method is invoked when an HTTP request is received for a specific resource path. The resource method delegates most of the work to a service interface method.
@@ -393,4 +395,3 @@ If we called this method with `offset=20` and `limit=20` and there are 351 leagu
 ```
 
 Putting this sort of metadata in the view envelope avoids the need to create a Java class simply to hold a list of results with the associated metadata properties.
-
