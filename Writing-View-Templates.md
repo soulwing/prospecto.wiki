@@ -151,9 +151,50 @@ If the input view is not consistent with the template, Prospecto will throw a `V
 
 Writing a resource method and service method to retrieve an existing `League` instance is quite easy.
 
-{TBD-work in progress}
+In our JAX-RS resource class, we add the following method.
 
+```
+  @GET
+  @Path("{id}")
+  public View getLeague(@PathParam("id") UUID id) {
+    try {
+      return leagueService.findLeagueById(id);
+    }
+    catch (NoSuchEntityException ex) {
+      throw new NotFoundException(ex);
+    }
+  }
+```
 
+We add the `findLeagueById` method to the `LeagueService` interface.
 
+```
+  /**
+   * Retrieves a league using its persistent identifier.
+   * @param id identifier of the subject league
+   * @return a view containing the details of the league
+   * @throws NoSuchEntityException if there exists on league with the
+   *    given identifier
+   */
+  View findLeagueById(UUID id) throws NoSuchEntityException;
+``
 
+As suggested in [Best Practices] (Best-Practices#use-views-in-service-tier-interfaces), the return value from our service method is a view. This keeps the domain model fully encapsulated inside of the service tier. The only thing a client (or the resource method) knows about the domain model is what we choose to share in the view.
+
+Implementing the service method is almost trivial.
+
+```
+  public View findLeagueById(UUID id) throws NoSuchEntityException {
+    League league = entityManager.find(League.class, id);
+    if (league == null) {
+      throw new NoSuchEntityException(League.class, id);
+    }
+    
+    return LeagueViews.LEAGUE_DETAILS.generateView(league, viewContext);
+  }
+```
+
+In this implementation, we simply use the entity manager's `find` method directly. Later, we may wish to change this code so that it uses a query, so that we can fetch associations that will be needed when generating the view. This will avoid making a lot of round trips to the database for lazy fetches.
+
+If the requested league isn't found, we throw our own (checked) NoSuchEntityException to notify the caller. In the resource method we catch this and translate it so that JAX-RS will return a 404 Not Found response to the client.
 
