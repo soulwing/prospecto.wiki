@@ -177,7 +177,7 @@ We add the `findLeagueById` method to the `LeagueService` interface.
    *    given identifier
    */
   View findLeagueById(UUID id) throws NoSuchEntityException;
-``
+```
 
 As suggested in [Best Practices] (Best-Practices#use-views-in-service-tier-interfaces), the return value from our service method is a view. This keeps the domain model fully encapsulated inside of the service tier. The only thing a client (or the resource method) knows about the domain model is what we choose to share in the view.
 
