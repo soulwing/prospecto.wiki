@@ -239,10 +239,10 @@ In the service method implementation, Prospecto and the JPA provider do all of t
       entityManager.detach(entity);
       entity = entityManager.merge(entity);
       entityManager.flush();
-      return detailView.generateView(entity, viewContext);
+      return LeagueViews.LEAGUE_DETAIL.generateView(entity, viewContext);
     }
     catch (OptimisticLockException ex) {
-      throw new UpdateConflictException(Contact.class, id, ex);
+      throw new UpdateConflictException(League.class, id, ex);
     }
     catch (ViewInputException ex) {
       throw new EntityInputException(ex);
