@@ -247,7 +247,7 @@ In the service method implementation, Prospecto and the JPA provider do all of t
 
 We begin by using the JPA entity manager to fetch the `League` instance to be updated. This implementation uses the `find` method, but later we might want to use a query here so that we can fetch the associations that will be visited as the view is applied to update the model.
 
-After the league is fetched, as far as JPA is concerned, the fetched league is in a _managed_ state.  Just as in the `createLeague` method, we then use the `LEAGUE_DETAILS` template to create a `ViewApplicator`, and then use the applicator to update the league entity using the state that was provided `leagueDetails`. The changes to the entity (and its associates) will be tracked by JPA entity manager.
+After the league is fetched, as far as JPA is concerned, the fetched league is in a _managed_ state.  Just as in the `createLeague` method, we then use the `LEAGUE_DETAILS` template to create a `ViewApplicator`, and then use the applicator to update the league entity using the state that was provided in the `leagueDetails` view. The changes the applicator makes to the entity (and its associates) will be tracked by JPA entity manager.
 
 If we simply allow the entity manager to flush the resulting state at this point, the optimistic lock may be ineffective -- the persistent state of the entity will reflect the state of the `leagueDetail`, even if the entity was changed by another transaction before we started our update. 
 
