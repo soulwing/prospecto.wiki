@@ -265,3 +265,41 @@ The changes the applicator makes to the entity (and its associates) will be trac
 To ensure that the lock will be effective, we detach the league entity after updating its state.  We then immediately reattach it, by calling the entity manager's `merge` method. At this point, the entity manager will detect a mismatch between the version of our copy of entity and its persistent state in the database. If the versions don't match, the entity manager will throw an `OptimisticLockException`; if there's an integrity constraint violation or some other problem updating the database, the entity manager will throw `PersistenceException`. We trap these exceptions and translate them to our checked equivalents to relay the problem to the resource method.
 
 Assuming that no conflict has occurred, we generate a view of the resulting state of the entity and return it. Before generating the view, we flush the entity manager's state, so that the version number in the generated view will match the current version number of the persistent entity.
+
+### Deleting a League
+
+Prospecto provides no help at all for implementing the _delete_ operation in RESTful manner. But it doesn't need to, since all of the work can be done using JAX-RS and JPA with just a little bit of coordination for your code.
+
+For the sake of completeness, here's what it looks like.
+
+The resource method that handles the DELETE request is implemented as follows.
+
+```
+  @DELETE
+  @Path("{id}")
+  public void deleteLeague(@PathParam("id") UUID id) {
+    leagueService.deleteLeague(id);
+  }
+```
+
+Because our resource method has a `void` return, JAX-RS will return a 204 (No Content) method to indicate to the caller that there is no longer any resource at the specified path. If you wish, you could declare the `Response` return type instead so that you could give the client a 200 (OK) response code.
+
+We declare the `deleteLeague` method on our service interface. It throws nothing &mdash; if the league that the caller requested to delete doesn't exist, we simply return without error.
+
+```
+  void deleteLeague(UUID id);
+```
+
+The implementation is all JPA.
+
+```
+  public void deleteLeague(UUID id) {
+    League league = entityManager.find(League.class, id);
+    entityManager.remove(league);
+  }
+```
+
+This implementation assumes that the associations of `League` are configured to cascade the remove operation.
+
+In this particular example, a league entity is not owned by any other association in our model, so we can successfully obliterate a league and all of its associated objects. If the league appeared in a `@OneToMany` or `@OneToOne` association
+of another entity type, we'd have to handle the case where the client tries to delete a league that is still in use.
