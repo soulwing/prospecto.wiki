@@ -10,7 +10,7 @@ In order to illustrate all of the features of view templates, We'll need to expa
 
 You can click on the diagram to download a PDF representation that may be easier to read.
 
-Also, while not shown in the model, every one of our entity types will have a persistent ID (an attributed named, not surprisingly, 'id') of the Java type `UUID`.
+Also, while not shown in the model, every one of our entity types will have a auto-generated persistent ID of type Long.
 
 In order to ensure that client updates don't inadvertently overwrite each other, it is a best practice to use JPA's optimistic locking mechanism by including a `@Version` attribute in your persistent entities. This example assumes that the entity types in our domain model include an optimistic lock version attribute (named `version`).
 
@@ -118,8 +118,8 @@ public class LeagueServiceBean implements LeagueService {
 
       League league = (League) applicator.create();
       
-      league.setId(UUID.randomUuid());
-      league.setVersion(0L);
+      league.setId(null);
+      league.setVersion(null);
       entityManager.persist(league);
       entityManager.flush();
       return league.getId();
@@ -151,7 +151,7 @@ In our JAX-RS resource class, we add the following method.
 ```
   @GET
   @Path("{id}")
-  public View getLeague(@PathParam("id") UUID id) {
+  public View getLeague(@PathParam("id") Long id) {
     try {
       return leagueService.findLeagueById(id);
     }
@@ -166,7 +166,7 @@ Because of the `@Produces` annotation on our resource class, the JAX-RS runtime 
 We add the `findLeagueById` method to the `LeagueService` interface.
 
 ```
-  View findLeagueById(UUID id) throws NoSuchEntityException;
+  View findLeagueById(Long id) throws NoSuchEntityException;
 ```
 
 As suggested in [Best Practices] (Best-Practices#use-views-in-service-tier-interfaces), the return value from our service method is a view. This keeps the domain model fully encapsulated inside of the service tier. The only thing a client (or the resource method) knows about the domain model is what we choose to share in the view.
@@ -174,7 +174,7 @@ As suggested in [Best Practices] (Best-Practices#use-views-in-service-tier-inter
 Implementing the service method is almost trivial.
 
 ```
-  public View findLeagueById(UUID id) throws NoSuchEntityException {
+  public View findLeagueById(Long id) throws NoSuchEntityException {
     League league = entityManager.find(League.class, id);
     if (league == null) {
       throw new NoSuchEntityException(League.class, id);
@@ -199,7 +199,7 @@ First, we add this resource method.
 ```
   @PUT
   @Path("{id}")
-  public View putLeague(@PathParam("id") UUID id, View leagueDetail) {
+  public View putLeague(@PathParam("id") Long id, View leagueDetail) {
     try {
       return leagueService.updateLeague(id, leagueDetail);
     }
@@ -219,17 +219,17 @@ There's nothing really new here. Our resource method takes a view representing t
 
 As we'll see in a moment, if two users edit the same league at the same time, we'll want to able to warn the client when one of those users attempts to save a copy of the league's details that has become out of date because the other user saved first. The service method will tell us when this happens by throwing `UpdateConflictException`. Our resource method informs the client by means of 409 (Conflict) response code. When getting this response the client could give the user the option of overwriting the other user's changes, merging the other user's changes into the editing panel so the user can review and revise as needed, etc.
 
-We add the `updateLeague` method to our service interface. As we've seen several times now, the types of the service method parameters and return value are simple value types (`UUID`) and `View`. Nothing else is exposed to the web tier.
+We add the `updateLeague` method to our service interface. As we've seen several times now, the types of the service method parameters and return value are simple value types and `View`. Nothing else is exposed to the web tier.
 
 ```
-  View updateLeague(UUID id, View leagueDetail) throws NoSuchEntityException,
+  View updateLeague(Long id, View leagueDetail) throws NoSuchEntityException,
       EntityInputException, UpdateConflictException;
 ```
 
 In the service method implementation, Prospecto and the JPA provider do all of the heavy lifting.
 
 ```
-  public View updateLeague(UUID id, View leagueDetail)
+  public View updateLeague(Long id, View leagueDetail)
       throws NoSuchEntityException, EntityInputException,
       UpdateConflictException {
 
@@ -275,7 +275,7 @@ The resource method that handles the DELETE request is implemented as follows.
 ```
   @DELETE
   @Path("{id}")
-  public void deleteLeague(@PathParam("id") UUID id) {
+  public void deleteLeague(@PathParam("id") Long id) {
     leagueService.deleteLeague(id);
   }
 ```
@@ -285,13 +285,13 @@ Because our resource method has a `void` return, JAX-RS will return a 204 (No Co
 We declare the `deleteLeague` method on our service interface. It throws nothing &mdash; if the league that the caller requested to delete doesn't exist, we simply return without error.
 
 ```
-  void deleteLeague(UUID id);
+  void deleteLeague(Long id);
 ```
 
 The implementation is all JPA.
 
 ```
-  public void deleteLeague(UUID id) {
+  public void deleteLeague(Long id) {
     League league = entityManager.find(League.class, id);
     entityManager.remove(league);
   }
