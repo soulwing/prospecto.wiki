@@ -9,10 +9,37 @@ Later, the user could edit the configuration of the league using the same panel.
 Let's assume for the moment that we have an existing league and, somehow, some divisions have been added to it. What might the JSON representation look like?
 
 ```
+{
+    "id":1,
+    "version":0,
+    "name":"Blacksburg Dixie Softball",
+    "divisions":[
+        {
+            "id":2,
+            "version":0,
+            "name":"Angels",
+            "ageLimit":10,
+            "gender":"FEMALE",
+        },
+        {
+            "id":68,
+            "version":0,
+            "name":"Ponytails",
+            "ageLimit":12,
+            "gender":"FEMALE"
+        },
+        {
+            "id":103,
+            "version":0,
+            "name":"Belles",
+            "ageLimit":15,
+            "gender":"FEMALE"
+        }
+    ]
+}
+```
 
-
-
-Let's modify our league template so that a GET request for a league would include the details of the leagues divisions.
+The view will simply have an array of division objects, each of which contains the properties of that division. Let's modify our league template so that it will produce that view.
 
 ```
 public interface LeagueViews {
@@ -34,4 +61,6 @@ public interface LeagueViews {
 
 }
 ```
+
+If our client were to create a league after the view template was modified in this way, the resulting view would contain an empty array of divisions.
 
