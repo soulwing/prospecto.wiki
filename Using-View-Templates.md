@@ -229,19 +229,23 @@ We add the `updateLeague` method to our service interface. As we've seen several
 In the service method implementation, Prospecto and the JPA provider do all of the heavy lifting.
 
 ```
-    Object entity = entityManager.find(League.class, id);
-    if (entity == null) {
+  public View updateLeague(UUID id, View leagueDetail)
+      throws NoSuchEntityException, EntityInputException,
+      UpdateConflictException {
+
+    Object league = entityManager.find(League.class, id);
+    if (league == null) {
       throw new NoSuchEntityException(League.class, id);
     }
 
     try {
       ViewApplicator applicator = LeagueViews.LEAGUE_DETAIL
-          .createApplicator(view, viewContext);
-      applicator.update(entity);
-      entityManager.detach(entity);
-      entity = entityManager.merge(entity);
+          .createApplicator(leagueDetail, viewContext);
+      applicator.update(league);
+      entityManager.detach(league);
+      entity = entityManager.merge(league);
       entityManager.flush();
-      return LeagueViews.LEAGUE_DETAIL.generateView(entity, viewContext);
+      return LeagueViews.LEAGUE_DETAIL.generateView(league, viewContext);
     }
     catch (OptimisticLockException ex) {
       throw new UpdateConflictException(League.class, id, ex);
@@ -249,6 +253,7 @@ In the service method implementation, Prospecto and the JPA provider do all of t
     catch (PersistenceException | ViewInputException ex) {
       throw new EntityInputException(ex);
     }
+  }
 ```
 
 We begin by using the JPA entity manager to fetch the `League` instance to be updated. This implementation uses the `find` method, but later we might want to use a query here so that we can fetch the associations that will be visited as the view is applied to update the model.
