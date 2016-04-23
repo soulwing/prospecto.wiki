@@ -140,7 +140,7 @@ If the input view is not consistent with the template, Prospecto will throw a `V
 
 > **What is this `ViewContext`**?
 >
-> One of the components injected into our service bean is a `ViewContext`. The view context is the central point for customizing and extending Prospecto. As discussed in [Best Practices] (Best-Practices#use-a-cdi-producer-to-create-the-view-context), we typically use a CDI _producer_ method to create an application-scoped view context. We'll get to that later.
+> One of the components injected into our service bean is a `ViewContext`. The view context is the central point for customizing and extending Prospecto. As discussed in [Best Practices] (Best-Practices#use-a-cdi-producer-to-create-the-view-context), we typically use a CDI _producer_ method to create an application-scoped view context.
 
 ### Retrieving a League
 
