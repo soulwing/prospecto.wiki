@@ -53,7 +53,7 @@
 	<array>
 		<dict>
 			<key>Bounds</key>
-			<string>{{113.75000711970767, 414.52580687403679}, {26, 22}}</string>
+			<string>{{113.75096036003876, 404.02210551492828}, {26, 22}}</string>
 			<key>Class</key>
 			<string>ShapedGraphic</string>
 			<key>FitText</key>
@@ -79,7 +79,7 @@
 				<key>ID</key>
 				<integer>107</integer>
 				<key>Position</key>
-				<real>0.90931427478790283</real>
+				<real>0.78810203075408936</real>
 				<key>RotationType</key>
 				<integer>0</integer>
 			</dict>
@@ -129,8 +129,8 @@
 			<real>-1</real>
 			<key>Points</key>
 			<array>
-				<string>{126.75000711970767, 320.5}</string>
-				<string>{126.75000711970767, 436}</string>
+				<string>{126.75000689435954, 337}</string>
+				<string>{126.75002295416178, 436}</string>
 			</array>
 			<key>Style</key>
 			<dict>
@@ -296,7 +296,7 @@
 		</dict>
 		<dict>
 			<key>Bounds</key>
-			<string>{{113.74999445512896, 204.91260507702827}, {26, 22}}</string>
+			<string>{{113.75346655580323, 195.81918573358013}, {26, 22}}</string>
 			<key>Class</key>
 			<string>ShapedGraphic</string>
 			<key>FitText</key>
@@ -372,8 +372,8 @@
 			<real>-1</real>
 			<key>Points</key>
 			<array>
-				<string>{126.74999445512896, 89}</string>
-				<string>{126.74999445512896, 249.5}</string>
+				<string>{126.75036740363454, 89.000000000241798}</string>
+				<string>{126.75414279270844, 238.00000007229573}</string>
 			</array>
 			<key>Style</key>
 			<dict>
@@ -397,7 +397,7 @@
 		</dict>
 		<dict>
 			<key>Bounds</key>
-			<string>{{222.11492022448513, 281.80593796452854}, {26, 22}}</string>
+			<string>{{222.11491245031354, 283.49288204788422}, {26, 22}}</string>
 			<key>Class</key>
 			<string>ShapedGraphic</string>
 			<key>FitText</key>
@@ -473,8 +473,8 @@
 			<real>-1</real>
 			<key>Points</key>
 			<array>
-				<string>{205.74997107681165, 292.72919674383462}</string>
-				<string>{262.75003447554485, 293.25532676702477}</string>
+				<string>{205.75, 294.49482433252979}</string>
+				<string>{262.74999999999994, 294.49108999017795}</string>
 			</array>
 			<key>Style</key>
 			<dict>
@@ -1268,7 +1268,7 @@ roster: Set&lt;RosterPlayer&gt;}</string>
 			<array>
 				<dict>
 					<key>Bounds</key>
-					<string>{{48.249992370605469, 250}, {157, 14}}</string>
+					<string>{{48.25, 238.5}, {157, 14}}</string>
 					<key>Class</key>
 					<string>ShapedGraphic</string>
 					<key>FitText</key>
@@ -1304,7 +1304,7 @@ roster: Set&lt;RosterPlayer&gt;}</string>
 				</dict>
 				<dict>
 					<key>Bounds</key>
-					<string>{{48.249992370605469, 264}, {157, 56}}</string>
+					<string>{{48.25, 252.5}, {157, 84}}</string>
 					<key>Class</key>
 					<string>ShapedGraphic</string>
 					<key>FitText</key>
@@ -1335,6 +1335,8 @@ roster: Set&lt;RosterPlayer&gt;}</string>
 
 \f0\fs24 \cf0 league: League\
 name: String\
+ageLimit: int\
+gender: Gender\
 players: Set&lt;Player&gt;\
 teams: Set&lt;Team&gt;}</string>
 						<key>VerticalPad</key>
@@ -1491,7 +1493,7 @@ divisions: Set&lt;Division&gt;}</string>
 	<key>MasterSheets</key>
 	<array/>
 	<key>ModificationDate</key>
-	<string>2016-04-15 19:51:26 +0000</string>
+	<string>2016-04-23 10:54:16 +0000</string>
 	<key>Modifier</key>
 	<string>Carl Harris</string>
 	<key>NotesVisible</key>
