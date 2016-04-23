@@ -304,4 +304,4 @@ of another entity type, we'd have to handle the case where the client tries to d
 
 ### Looking Forward
 
-The `League` entity also has set of `Division` objects, which we've neglected so far in our discussion. We'll discuss the strategies we can use to apply view templates to associations in (Cascading View Application) [Cascading-View-Application].
+The `League` entity also has set of `Division` objects, which we've neglected so far in our discussion. We'll discuss the strategies we can use to apply view templates to associations in [Cascading View Application] (Cascading-View-Application).
