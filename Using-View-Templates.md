@@ -10,7 +10,9 @@ In order to illustrate all of the features of view templates, We'll need to expa
 
 You can click on the diagram to download a PDF representation that may be easier to read.
 
-Also, while not shown in the model, every one of our entity types will have a persistent ID (an attributed named, not surprisingly, 'id' and of the Java type `UUID`) and a `version` attribute used for optimistic lock control.
+Also, while not shown in the model, every one of our entity types will have a persistent ID (an attributed named, not surprisingly, 'id') of the Java type `UUID`.
+
+In order to ensure that client updates don't inadvertently overwrite each other, it is a best practice to use JPA's optimistic locking mechanism by including a `@Version` attribute in your persistent entities. This example assumes that the entity types in our domain model include an optimistic lock version attribute (named `version`).
 
 You can probably imagine what the Java implementation of this domain model will look like, replete with JPA annotations. If not, feel free to look at the implementation in the [demo] (/soulwing/prospecto/tree/master/prospecto-demo-jaxrs/src/main/java/org/soulwing/prospecto/demo/jaxrs/domain).
 
