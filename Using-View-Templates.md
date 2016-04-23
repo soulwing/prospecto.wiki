@@ -268,9 +268,7 @@ Assuming that no conflict has occurred, we generate a view of the resulting stat
 
 ### Deleting a League
 
-Prospecto provides no help at all for implementing the _delete_ operation. But it doesn't need to, since all of the work can be done using JAX-RS and JPA with just a little bit of coordination for your code.
-
-For the sake of completeness, here's what it looks like.
+Prospecto provides no help at all for implementing the _delete_ operation. But it doesn't need to, since all of the work can be done using JAX-RS and JPA with just a little bit of coordination for your code. For the sake of completeness, let's see what it looks like.
 
 The resource method that handles the DELETE request is implemented as follows.
 
