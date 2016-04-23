@@ -113,8 +113,10 @@ public class LeagueServiceBean implements LeagueService {
   public Object createLeague(View leagueDetail)
      throws EntityInputException {
     try {
-      League league = (League) LeagueViews.LEAGUE_DETAIL
-          .createApplicator(view, viewContext).create();
+      ViewApplicator applicator = 
+          LeagueViews.LEAGUE_DETAIL.createApplicator(view, viewContext);
+
+      League league = (League) applicator.create();
       
       league.setId(UUID.randomUuid());
       league.setVersion(0L);
@@ -244,16 +246,16 @@ In the service method implementation, Prospecto and the JPA provider do all of t
     catch (OptimisticLockException ex) {
       throw new UpdateConflictException(League.class, id, ex);
     }
-    catch (ViewInputException ex) {
+    catch (PersistenceException | ViewInputException ex) {
       throw new EntityInputException(ex);
     }
 ```
 
 We begin by using the JPA entity manager to fetch the `League` instance to be updated. This implementation uses the `find` method, but later we might want to use a query here so that we can fetch the associations that will be visited as the view is applied to update the model.
 
-Similar to the implementation we saw for the _create_ operation, we use the `LEAGUE_DETAIL` template to create a view applicator, and then use the applicator to update the league entity using the state that was provided in the `leagueDetail` view. The changes the applicator makes to the entity (and its associates) will be tracked by JPA entity manager.
+Similar to the implementation we saw for the _create_ operation, we use the `LEAGUE_DETAIL` template to create a view applicator, and then use the applicator to update the league entity using the state that was provided in the `leagueDetail` view. If the input view is not consistent with the template, the applicator will throw `ViewInputException` which we translate to our `EntityInputException`.
 
-If we simply allow the entity manager to flush the resulting state at this point, the optimistic lock may be ineffective -- the persistent state of the entity will reflect the state of the `leagueDetail`, even if the entity was changed by another transaction before we started our update. 
+The changes the applicator makes to the entity (and its associates) will be tracked by JPA entity manager. However, if we simply allow the entity manager to flush the resulting state after changing the league instance, the optimistic lock may be ineffective -- the persistent state of the entity will reflect the state of the `leagueDetail`, even if the entity was changed by another transaction before we started our update. 
 
 To ensure that the lock will be effective, we detach the league entity after updating its state.  We then immediately reattach it, by calling the entity manager's `merge` method. At this point, the entity manager will detect a mismatch between the version of our copy of entity and its persistent state in the database. If the versions don't match, the entity manager will throw an `OptimisticLockException`, which we relay to the caller as the (checked) `UpdateConflictException`. If there is some other problem in updating the entity, we assume that an integrity constraint was violated and notify the caller by means of the `EntityInputException`.
 
