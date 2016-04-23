@@ -4,10 +4,8 @@ This page identifies several best practices for using Prospecto in your applicat
 2. [Use Views in Service Tier Interfaces] (#use-views-in-service-tier-interfaces)
 3. [Defer Textual Representations to the Web Tier] (#defer-textual-representations-to-the-web-tier)
 4. [Use a CDI Producer to Create the View Context] (#use-a-cdi-producer-to-create-the-view-context)
-5. [Apply a View to Create Persistent Entities] (#apply-a-view-to-create-persistent-entities)
-6. [Apply a View to Update Persistent Entities] (#apply-a-view-to-update-persistent-entities)
-7. [Use the Same View Template for Single-Entity Find and Update] (#use-the-same-view-template-for-single-entity-find-and-update)
-8. [Use the View Envelope for Collection Metadata] (#use-the-view-envelope-for-collection-metadata)
+5. [Use the Same View Template for Single-Entity Find and Update] (#use-the-same-view-template-for-single-entity-find-and-update)
+6. [Use the View Envelope for Collection Metadata] (#use-the-view-envelope-for-collection-metadata)
 
 The examples used in the practices described here all use Java EE standard technologies, such as JPA, CDI, and JAX-RS. If you're using another framework, the practices are generally still appropriate, but the execution will be a little different.
 
@@ -167,107 +165,6 @@ public class ViewContextProducerBean {
 
 Note that our producer method is annotated as `@ApplicationScoped`. This will cause CDI to invoke the `newContext` method
 no more than once, and to inject the same context instance into every injection point that requires it.
-
-## Apply a View to Create Persistent Entities
-
-Prospecto can use a `View` to create a persistent model entity.  Your client merely submits a textual representation of a view that contains at least the minimal information needed to create the model entity, and Prospecto along with your persistence framework can do the rest.
-
-Here's how we might implement the `createLeague` method in our example `LeagueService` interface.
-
-```
-@ApplicationScoped
-@Transactional
-public class LeagueServiceBean implements LeagueService {
-
-  @PersistenceContext
-  private EntityManager entityManager;
-
-  @Inject
-  private ViewContext viewContext;
-
-  @Override
-  public UUID createLeague(League leagueView) {
-    try {
-      League league = (League) LeagueViews.LEAGUE_DETAIL
-          .createApplicator(view, viewContext).create();
-      league.setId(UUID.randomUuid());
-      entityManager.persist(league)
-      return league.getId();
-    }
-    catch (ViewInputException ex) {
-      throw new EntityInputException(ex);
-    }
-  }
-  
-  // ... other service methods
-
-}
-```
-
-This implementation creates a `ViewApplicator` and uses it to create an instance of `League` from a view that (supposedly) contains the details for a league. After creating the league entity, we give it a unique identifier (replacing any identifier specified by the client) and ask the JPA entity manager to make it persistent.
-
-If the contents of the view are inconsistent with those specified by the `LEAGUE_DETAIL` view, the applicator will throw a `ViewInputException`. We wrap this exception in a (checked) `EntityInputException` to relay the problem back to the caller.
-Our `postLeague` resource method catches this exception and returns an HTTP 400 Bad Request response status to the client.
-
-If we wish we can allow the client to also specify divisions for the league in the view. In order for those divisions to be made persistent, we can simply use the PERSIST cascade type option for JPA on the league entity. Alternatively, we can use a `ViewNodeEntityListener` to listen for division entities created while the view is applied to create the league entity.
-
-It should be noted that if you're using `@GeneratedValue` for the `@Id` attribute of your entity type, you'll want to flush the entity manager's state before calling `getId` on the entity to return the ID of the new entity.
-
-## Apply a View to Update Persistent Entities
-
-Prospecto can also use a `View` to update a persistent model entity.  Typically, your client will retrieve the entity using a GET request, modify its content in some way, and then use a PUT request to save the resulting state of the entity.
-
-In order to ensure that client updates don't inadvertently overwrite each other, it is a best practice to use JPA's optimistic locking mechanism by including a `@Version` attribute in your persistent entities. This example assumes that the entity types in our domain model include an optimistic lock version attribute.
-
-Here's how we might implement the `updateLeague` method in our example `LeagueService` interface.
-
-```
-@ApplicationScoped
-@Transactional
-public class LeagueServiceBean implements LeagueService {
-
-  @PersistenceContext
-  private EntityManager entityManager;
-
-  @Inject
-  private ViewContext viewContext;
-
-  @Override
-  public UUID updateLeague(League leagueView) {
-    Object entity = entityManager.find(League.class, id);
-    if (entity == null) {
-      throw new NoSuchEntityException(League.class, id);
-    }
-
-    try {
-      ViewApplicator applicator = LeagueViews.LEAGUE_DETAIL
-          .createApplicator(view, viewContext);
-      applicator.update(entity);
-      entityManager.detach(entity);
-      entity = entityManager.merge(entity);
-      entityManager.flush();
-      return detailView.generateView(entity, viewContext);
-    }
-    catch (OptimisticLockException ex) {
-      throw new UpdateConflictException(Contact.class, id, ex);
-    }
-    catch (ViewInputException ex) {
-      throw new EntityInputException(ex);
-    }
-  }
- 
-  // ... other service methods
-
-}
-```
-
-Some explanation is in order here.  We begin by using the JPA entity manager to fetch the `League` instance to be updated. At this point, as far as JPA is concerned, the fetched league is in a _managed_ state.  As in the `createLeague` method, we then use the `LEAGUE_DETAIL` template to create a `ViewApplicator`, and then use the applicator to update the fetch league entity using the state that was provided in the `leagueView`. The changes to the entity (and its associates) will be tracked by JPA entity manager.
-
-If we simply allow the entity manager to flush the resulting state at this point, the optimistic lock may be ineffective -- the persistent state of the entity will reflect the state of the `leagueView`, even if the entity was changed by another transaction before we started our update. 
-
-To ensure that the lock will be effective, we detach the league entity after updating its state. This causes the entity to transition to the _detached_ state. We then reattach it, by calling the entity manager's `merge` method. At this point, the entity manager will detect a mismatch between the version of the entity and its persistent state. If the versions don't match, the entity manager will throw an `OptimisticLockException`, which we relay to the client as the (checked) `UpdateConflictException`.
-
-Assuming that no conflict has occurred, we generate a view of the resulting state of the entity and return it. Before generating the view, we flush the entity manager's state, so that the version number in the generated view will match the current version number of the persistent entity.
 
 ## Use the Same View Template for Single-Entity Find and Update
 
