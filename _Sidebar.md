@@ -6,6 +6,8 @@
 
 [Using View Templates] (Using-View-Templates)
 
+[Cascading View Application] (Cascading-View-Application)
+
 [Best Practices] (Best-Practices)
 
 [Theory of Operation] (Theory-of-Operation)
