@@ -4,7 +4,7 @@
 
 [Getting Started] (Getting-Started)
 
-[Writing View Templates] (Writing-View-Templates)
+[Using View Templates] (Using-View-Templates)
 
 [Best Practices] (Best-Practices)
 
