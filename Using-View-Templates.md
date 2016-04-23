@@ -132,7 +132,7 @@ public class LeagueServiceBean implements LeagueService {
 }
 ```
 
-In the service method, we use the `LEAGUE_DETAIL` template to create a `ViewApplicator`. We can use an applicator to either create or update an instance of the model type represented by a template. In this case, the applicator will create a `League` instance and inject the properties from the `leagueDetail` view into it. As we'll see shortly, the applicator can actually do a lot more than inject simple property values &mdash; it can transitively build out and/or update whole object graphs.
+In the service method, we use the `LEAGUE_DETAIL` template to create a `ViewApplicator`. We can use an applicator to either create or update an instance of the model type represented by a template. In this case, the applicator will create a `League` instance and inject the properties from the `leagueDetail` view into it. As we'll see shortly, the applicator can actually do a lot more than inject simple property values &mdash; it can cascade across an entire object graph.
 
 After the league instance has been created, we initialize its `id` and `version` attributes, and then let JPA put it into the database. We flush the entity manager's state so that any automatically generated column values will be visible to our method and so that integrity constraints will be validated in context in which we can catch them and report them back to the caller.
 
@@ -192,7 +192,7 @@ If the requested league isn't found, we throw our own (checked) `NoSuchEntityExc
 
 The UI for the web application will provide a panel in which the user can update the properties of a league. The assumption here is the UI will fetch the league using the GET method we implemented in the previous section, edit the properties of the league, and then PUT the updated view back at our service.
 
-Editing the details of the league, won't be very interesting right now, because the only editable property we've exposed in our `LEAGUE_DETAIL` view is the name of the league. Nonetheless, with very little additional effort, we can add the ability to update a persistent league. Just as we found earlier when we implemented the _create_ operation, we'll just need to coordinate the necessary work using Prospecto and JPA. Later, by leveraging Prospecto's transitive update capabilities, we'll be able to use the same resource method to update not just the properties of the league, but properties of its association.
+Editing the details of the league, won't be very interesting right now, because the only editable property we've exposed in our `LEAGUE_DETAIL` view is the name of the league. Nonetheless, with very little additional effort, we can add the ability to update a persistent league. Just as we found earlier when we implemented the _create_ operation, we'll just need to coordinate the necessary work using Prospecto and JPA. Later, by leveraging Prospecto's cascading capabilities, we'll be able to use the same resource method to update not just the properties of the league, but properties of its association.
 
 First, we add this resource method.
 
@@ -301,3 +301,7 @@ This implementation assumes that the associations of `League` are configured to 
 
 In this particular example, a league entity is not owned by any other association in our model, so we can successfully obliterate a league and all of its associated objects. If the league appeared in a `@OneToMany` or `@OneToOne` association
 of another entity type, we'd have to handle the case where the client tries to delete a league that is still in use.
+
+### Looking Forward
+
+The `League` entity also has set of `Division` objects, which we've neglected so far in our discussion. We'll discuss the strategies we can use to apply view templates to associations in (Cascading View Application) [Cascading-View-Application].
