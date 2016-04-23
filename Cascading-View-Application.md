@@ -64,3 +64,53 @@ public interface LeagueViews {
 
 If our client were to create a league after the view template was modified in this way, the resulting view would contain an empty array of divisions.
 
+The UI will provide controls to allow the user to add divisions to the league. What if the client simply includes newly created divisions in the array of divisions in a PUT request for the league? 
+
+Assuming that we've configured the JPA association to cascade the PERSIST and MERGE operations, it'll (almost) just work. There's (almost) nothing else we need to do to support creating or updating a league and its associated divisions. When applying the input view to a league instance, it will reconcile the contents of the set of divisions to match the divisions specified in the view; it adds, updates, or removes division entities as needed.
+
+Why almost? Prospecto will indeed update the set of divisions in the league exactly as needed. However, in our domain model, 
+the `Division` class in our model has a reference to the `League`. Prospecto can't (yet) know that this reference needs to be set when a division is added to a league. But we can easily arrange to be involved as Prospecto updates the set of divisions using a `ToManyAssociationManager`.
+
+## Customizing To-Many Association Management During View Application
+
+When Prospecto updates a collection or array association in your model, it uses a `ToManyAssociationManager`. The default implementation uses standard JavaBeans property accessors, reflection, and the methods of the Collections API to add, update, and remove elements in a collection association. You can implement your own association manager so that your application code can be involved in managing the collection.
+
+The Prospecto API provides abstract implementations of the `ToManyAssociationManager` interface that you can extend to customize collection update as needed by your application. The way in which collections are managed varies slightly for unordered collections and indexed collections (those based on `List`). If the collection in your model is unordered (e.g. a Set), your association manager should extend `AbstractCollectionAssociationManager`. For List associations, your manager should extend `AbstractListAssociationManager`.
+
+To customize the management of the association between a league and its divisions, we'll extend `AbstractCollectionAssociationManager`.
+
+```
+public class LeagueDivisionAssociationManager
+    extends AbstractCollectionAssociationManager<League, Division> {
+
+  @Override
+  public boolean supports(AssociationDescriptor descriptor) {
+    return League.class.isAssignableFrom(descriptor.getOwnerType())
+        && Division.class.isAssignableFrom(descriptor.getAssociateType());
+  }
+
+  @Override
+  public boolean add(League league, Division division) {
+    division.setLeague(league);
+    return super.add(league, division);
+  }
+
+  @Override
+  public boolean remove(League league, Division division) {
+    boolean removed = super.remove(league, division);
+    if (removed) {
+      division.setLeague(null);
+    }
+    return removed;
+  }
+
+}
+```
+
+
+
+
+
+
+
+
