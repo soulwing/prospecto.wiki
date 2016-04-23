@@ -1,0 +1,1 @@
+In [Using View Templates] we saw how to use a very simple Prospecto view template along with JPA and JAX-RS to implement a RESTful web service that exposes CRUD operations on a small part of our example [domain model] (Using-View-Templates#Domain-Model).
