@@ -150,7 +150,7 @@ public class ViewContextProducerBean {
 }
 ```
 
-We register our association manager by fetching the context's collection of association managers and appending to it. The context's collection of managers is ordered; the first manager that claims to support a given association descriptor is selected. In applications with a rich model type model with lots of subclassing, it is necessary to strategically order the registered association managers.
+We register our association manager by fetching the context's collection of association managers and appending to it. The collection of managers is ordered; the first manager that claims to support a given association descriptor is selected. In applications with a rich model type model with lots of subclassing, it is necessary to strategically order the registered association managers. For this reason the collection supports appending, prepending, or coercion to `List` type (allowing managers to be inserted at any position).
 
 
 
