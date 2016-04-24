@@ -83,6 +83,11 @@ To customize the management of the association between a league and its division
 public class LeagueDivisionAssociationManager
     extends AbstractCollectionAssociationManager<League, Division> {
 
+  public static final LeagueDivisionAssociationManager INSTANCE =
+      new LeagueDivisionAssociationManager();
+
+  private LeagueDivisionAssociationManager() {}
+
   @Override
   public boolean supports(AssociationDescriptor descriptor) {
     return League.class.isAssignableFrom(descriptor.getOwnerType())
@@ -106,6 +111,48 @@ public class LeagueDivisionAssociationManager
 
 }
 ```
+
+An association manager implementation _must_ be thread safe. As a best practice, design your association managers as stateless singletons as shown in this example.
+
+The `supports` method is used by Prospecto to find an appropriate manager for an association between two model types. It gets an `AssociationDescriptor` that describes the association. An implementation `supports` can use any of the properties this descriptor to determine whether it is an appropriate manager.
+
+* `ownerType` is the model type specified in the view node that contains the subject array node
+* `associateType` is the model type the model type specified for the array node itself
+* `propertyName` is the name of the subject collection on the owner type
+
+In most cases, as shown in this implementation, it is sufficient to simply compare the owner type and associate type in the descriptors to those declared for the type parameters on our manager subclass.
+
+We override the `add` method so that we can ensure that each division added to the collection has its league reference properly set. While not strictly necessary, we also override `remove` so that we can clear the reference to the league when a division is removed from the league.
+
+There are a several other methods on the `AbstractCollectionAssociationManager` we can override to make it work more efficiently. We will discuss this further in [Advanced Collection Management] (#advanced-collection-management).
+
+### Registering an Association Manager
+
+Association managers are registered with the view context. As described in [Best Practices#use-a-cdi-producer-to-create-the-view-context], a view context can be easily created and configured in a CDI producer method and then injected in every service bean in which it is needed.
+
+```
+@ApplicationScoped
+public class ViewContextProducerBean {
+
+  @Produces
+  @ApplicationScoped
+  public ViewContext newContext() {
+    ViewContext context = ViewContextProducer.newContext();
+
+    context.getAssociationManagers().append(
+        LeagueDivisionAssociationManager.INSTANCE);
+ 
+    // other configuration of the context here
+
+    return context;
+  }
+
+}
+```
+
+We register our association manager by fetching the context's collection of association managers and appending to it. The context's collection of managers is ordered; the first manager that claims to support a given association descriptor is selected. In applications with a rich model type model with lots of subclassing, it is necessary to strategically order the registered association managers.
+
+
 
 
 
