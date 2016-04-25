@@ -14,7 +14,7 @@ In Prospecto, a value type is anything that is represented in a view as a string
 
 ## Value Type Coercion
 
-In the textual representation of a view, all value types are represented as strings, numbers, or booleans; these correspond to the fundamental types supported by JSON, and are representable in virtual any other representation format (e.g. XML, YAML, etc).
+In the textual representation of a view, all value types are represented as strings, numbers, or booleans; these correspond to the fundamental types supported by JSON, and are representable in virtually any other format (e.g. XML, YAML, etc).
 
 When writing a view or reading a textual representation to create a view, Prospecto automatically coerces many value types automatically. _Coercion_ is a bi-directional mapping between a Java type and either a string, number, or boolean representation in a view.  Prospecto can automatically coerce any of these Java types:
 
