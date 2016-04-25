@@ -152,12 +152,132 @@ public class ViewContextProducerBean {
 
 We register our association manager by fetching the context's collection of association managers and appending to it. The collection of managers is ordered; the first manager that claims to support a given association descriptor is selected. In applications with a rich model type model with lots of subclassing, it is necessary to strategically order the registered association managers. For this reason the collection supports appending, prepending, or coercion to `List` type (allowing managers to be inserted at any position).
 
+Once our league-division association manager is properly registered with the context, our UI can POST or PUT a view of the league details that includes division object representations, and Prospecto will properly manage the collection of divisions to add, update, or remove instances.
 
+## Advanced Collection Management
 
+You might (and should) be asking yourself _When Prospecto updates the collection of divisions, how does it determine which members are existing and which are new_?  Every `ToManyAssociationManager` has a `findAssociate` method that is used to find existing members of the collection when applying the members specified in the view. The find associate method has the following signature.
 
+```
+E findAssociate(T owner, ViewEntity associateEntity) throws Exception;
+```
 
+Types _T_ and _E_ are the owner model type and associate model type, respectively. In our example `League` is the owner type and `Division` is the associate type. When calling this method during view application, Prospecto passes it a reference to the instance of the owner model whose collection is being modified. The second argument (a `ViewEntity`) is a map-like object that acts as a temporary holder for all of the properties of associate instance that are expressed in the view.
 
+Let's consider an example. Suppose our client submits a POST request to create a league, with the following in the request body.
 
+```
+{
+    "name":"Blacksburg Dixie Softball",
+    "divisions":[
+        { 
+            "name":"Angels",
+            "ageLimit":10,
+            "gender":"FEMALE"
+        }
+    ]
+}
+```
 
+When Prospecto encounters the `divisions` property in the view, it will enlist our `LeagueDivisionAssociationManager` to manage the collection of divisions. When it encounters the division object specified in the view, it will call the manager's `findAssociate` method. The default implementation of this method uses the `ViewEntity` that was passed in to create an instance of the collection's component type and inject the values specified in the view. It then iterates the collection, comparing each existing division to the one it created. 
+
+The default implementation of `findAssociate` uses `equals` to compare the entity in the view to each entity in the collection. This works well if your entity types implement `equals` using the entity's persistent identifier or some other unique identifier that is not nullable after the entity has been made persistent. In the Prospecto demo application, the `equals` method for `Division` is implemented as follows.
+
+```
+  public boolean equals(Object obj) {
+    if (obj == this) return true;
+    if (id == null) return false;
+    if (!(obj instanceof Division)) return false;
+    return this.id.equals(((Division) obj).id);
+```
+
+In order to do determine whether a division exists using `equals`, Prospecto must instantiate a new `Division` and inject the properties from the view entity. The entity must have a no-arg constructor (this isn't usually a problem, since JPA requires the same), and the property injection is performed using reflection-based techniques which perform reasonably well in most circumstances. 
+
+However, if instances of our model types will have large to-many associations, we may want to override `findAssociate` to avoid some of this overhead.  Let's learn how.
+
+The `findAssociate` method is called with two arguments. In our `LeagueDivisionAssociationManager`, the `owner` reference will be an instance of `League`.  The `associateEntity` entity acts as placeholder for an instance of `Division` containing the properties specified in the view. The `ViewEntity` type has a map-like API. When `findAssociate` is called for the division object in our example view, it will satisfy the following.
+
+```
+  assert associateEntity.getType().equals(Division.class);
+  assert.associateEntity.get("id", Long.class) == null;
+  assert associateEntity.get("name", String.class).equals("Angels");
+  assert associateEntity.get("ageLevel", Integer.class).equals(10);
+  assert associateEntity.get("gender", Gender.class).equals(Gender.FEMALE);
+```
+
+In order to determine whether a division specified in the view exists in the collection, we really only need to try to find an existing division whose `id` matches the one specified in the view (if any).  We can avoid instantiating and initializing a new `Division` in order to do the comparison, as follows.
+
+```
+  @Override
+  public Division findAssociate(League league, ViewEntity associateEntity) 
+      throws Exception {
+    final Long id = associateEntity.get("id")
+    if (id == null) return null;
+    for (Division division : league.getDivisions()) {
+      final Division division = i.next();
+      if (id.equals(division.getId())) {
+        return division;
+      }
+    }
+    return null;
+  }
+```
+
+In essence, we are doing the same thing as the comparison using `equals`, but with less overhead. We take advantage of the fact that the `id` is the key property, and compare the one specified in the view (if any) to the identifier of each existing division in the collection.
+
+After the league has been created with the division specified, a GET request for the league would return something like the following.
+
+```
+{
+    "id":101,
+    "version":0,
+    "name":"Blacksburg Dixie Softball",
+    "divisions":[
+        {
+            "id":102,
+            "version":0,
+            "name":"Angels",
+            "ageLimit":10,
+            "gender":"FEMALE"
+        }
+    ]
+}
+```
+
+Now suppose our client edits the array of divisions and makes a PUT request with a body containing the following.
+
+```
+{
+    "id":101,
+    "version":0,
+    "name":"Blacksburg Dixie Softball",
+    "divisions":[
+        {
+            "id":102,
+            "version":0,
+            "name":"Ponytails",
+            "ageLimit":12,
+            "gender":"FEMALE"
+        },
+        {
+            "name":"Angels",
+            "ageLimit":10,
+            "gender":"FEMALE"
+        }
+    ]
+}
+```
+
+Our `findAssociate` implementation will find the division with `id=102` and its property values will be replaced with those in the view. The other division in the view will be added to the collection.
+
+### Advanced Management of Indexed Associations
+
+When your model contains an association that uses the `List` type, Prospecto uses an association manager that implements the `ToManyIndexedAssociationManager` interface. When updating the subject list in the model, an indexed association manager maintains the order of the collection so that it matches the order specified in the input view.
+
+The default manager implementation extends the `AbstractListAssociationManager`. If you want to register your own manager for a list association, you can extend this base type instead of `AbstractCollectionAssociationManager`. The key methods to override are `indexOf` and the `add` and `remove` methods. The specification for `indexOf` is similar to `findAssociate`, but instead of returning the actual model instance of an existing associate, it merely returns its index in the collection.
+
+### Advanced Management of To-One Associations
+
+In some circumstances, you might want to have application code involved when a many-to-one or one-to-one association in your model is updated. In this case you can register a `ToOneAssociationManager`. The default implementation extends `AbstractToOneAssociationManager`.
 
 
