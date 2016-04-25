@@ -1,0 +1,1 @@
+This section will describe some use cases for `meta` in a view template along with a `MetadataHandler` implementation.
