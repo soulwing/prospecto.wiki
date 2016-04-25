@@ -1,3 +1,12 @@
+* [Transparent Collection Management] (#transparent-collection-management)
+* [Customizing To-Many Association Management] (#customizing-to-many-association-management)
+*   [Registering an Association Manager] (#registering-an-association-manager)
+* [Advanced Management of To-Many Associations] (#advanced-management-of-to-many-associations)
+* [Advanced Management of Indexed To-Many Associations] (#advanced-management-of-indexed-to-many-associations)
+* [Advanced Management of To-One Associations] (#advanced-management-of-to-one-associations)
+
+## Transparent Collection Management
+
 In [Using View Templates] (Using-View-Templates) we saw how to use a very simple Prospecto view template along with JPA and JAX-RS to implement a RESTful web service that exposes CRUD operations on a small part of our example [domain model] (Using-View-Templates#domain-model). 
 
 We imagined a web application that would be used to manage youth sports leagues, and implemented a RESTful API that would allow a user to create a league, view and update its properties, and delete a league when no longer needed. In our implementation, Prospecto and JPA did most of the work. We simply had to define an appropriate view template and pass views back and forth between our client and the web service.
@@ -71,7 +80,7 @@ Assuming that we've configured the JPA association to cascade the PERSIST and ME
 Why almost? Prospecto will indeed update the set of divisions in the league exactly as needed. However, in our domain model, 
 the `Division` class in our model has a reference to the `League`. Prospecto can't (yet) know that this reference needs to be set when a division is added to a league. But we can easily arrange to be involved as Prospecto updates the set of divisions using a `ToManyAssociationManager`.
 
-## Customizing To-Many Association Management During View Application
+## Customizing To-Many Association Management
 
 When Prospecto updates a collection or array association in your model, it uses a `ToManyAssociationManager`. The default implementation uses standard JavaBeans property accessors, reflection, and the methods of the Collections API to add, update, and remove elements in a collection association. You can implement your own association manager so that your application code can be involved in managing the collection.
 
@@ -154,7 +163,7 @@ We register our association manager by fetching the context's collection of asso
 
 Once our league-division association manager is properly registered with the context, our UI can POST or PUT a view of the league details that includes division object representations, and Prospecto will properly manage the collection of divisions to add, update, or remove instances.
 
-## Advanced Collection Management
+## Advanced Management of To-Many Associations
 
 You might (and should) be asking yourself _When Prospecto updates the collection of divisions, how does it determine which members are existing and which are new_?  Every `ToManyAssociationManager` has a `findAssociate` method that is used to find existing members of the collection when applying the members specified in the view. The find associate method has the following signature.
 
@@ -270,14 +279,13 @@ Now suppose our client edits the array of divisions and makes a PUT request with
 
 Our `findAssociate` implementation will find the division with `id=102` and its property values will be replaced with those in the view. The other division in the view will be added to the collection.
 
-### Advanced Management of Indexed Associations
+## Advanced Management of Indexed Associations
 
 When your model contains an association that uses the `List` type, Prospecto uses an association manager that implements the `ToManyIndexedAssociationManager` interface. When updating the subject list in the model, an indexed association manager maintains the order of the collection so that it matches the order specified in the input view.
 
 The default manager implementation extends the `AbstractListAssociationManager`. If you want to register your own manager for a list association, you can extend this base type instead of `AbstractCollectionAssociationManager`. The key methods to override are `indexOf` and the `add` and `remove` methods. The specification for `indexOf` is similar to `findAssociate`, but instead of returning the actual model instance of an existing associate, it merely returns its index in the collection.
 
-### Advanced Management of To-One Associations
+## Advanced Management of To-One Associations
 
 In some circumstances, you might want to have application code involved when a many-to-one or one-to-one association in your model is updated. In this case you can register a `ToOneAssociationManager`. The default implementation extends `AbstractToOneAssociationManager`.
-
 
