@@ -133,7 +133,7 @@ In most cases, as shown in this implementation, it is sufficient to simply compa
 
 We override the `add` method so that we can ensure that each division added to the collection has its league reference properly set. While not strictly necessary, we also override `remove` so that we can clear the reference to the league when a division is removed from the league.
 
-There are a several other methods on the `AbstractCollectionAssociationManager` we can override to make it work more efficiently. We will discuss this further in [Advanced Collection Management] (#advanced-collection-management).
+There are a several other methods on the `AbstractCollectionAssociationManager` we can override to make it work more efficiently. We will discuss this further in [Advanced To-Many Association Management] (#advanced-to-many-association-management).
 
 ### Registering an Association Manager
 
