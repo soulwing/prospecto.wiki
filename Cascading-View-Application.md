@@ -165,7 +165,11 @@ Once our league-division association manager is properly registered with the con
 
 ## Advanced Management of To-Many Associations
 
-You might (and should) be asking yourself _When Prospecto updates the collection of divisions, how does it determine which members are existing and which are new_?  Every `ToManyAssociationManager` has a `findAssociate` method that is used to find existing members of the collection when applying the members specified in the view. The find associate method has the following signature.
+You might (and should) be asking yourself 
+
+> _When Prospecto updates the collection of divisions, how does it determine which members are existing and which are new_?  
+
+Every `ToManyAssociationManager` has a `findAssociate` method that is used to find existing members of the collection when applying the members specified in the view. The find associate method has the following signature.
 
 ```
 E findAssociate(T owner, ViewEntity associateEntity) throws Exception;
