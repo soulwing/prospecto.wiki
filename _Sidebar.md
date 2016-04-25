@@ -8,6 +8,10 @@
 
 [Cascading View Application] (Cascading-View-Application)
 
+[View Template Features] (View-Template-Features)
+
+[Customizing View Processing) (Customizing-View-Processing)
+
 [Best Practices] (Best-Practices)
 
 [Theory of Operation] (Theory-of-Operation)
