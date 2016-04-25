@@ -1,4 +1,4 @@
-* [Transparent Collection Management] (#transparent-collection-management)
+* [Transparent Association Management] (#transparent-association-management)
 * [Customizing To-Many Association Management] (#customizing-to-many-association-management)
 *   [Registering an Association Manager] (#registering-an-association-manager)
 * [Advanced Management of To-Many Associations] (#advanced-management-of-to-many-associations)
