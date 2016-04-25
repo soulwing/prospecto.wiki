@@ -133,7 +133,7 @@ In most cases, as shown in this implementation, it is sufficient to simply compa
 
 We override the `add` method so that we can ensure that each division added to the collection has its league reference properly set. While not strictly necessary, we also override `remove` so that we can clear the reference to the league when a division is removed from the league.
 
-There are a several other methods on the `AbstractCollectionAssociationManager` we can override to make it work more efficiently. We will discuss this further in [Advanced To-Many Association Management] (#advanced-to-many-association-management).
+There are a several other methods on the `AbstractCollectionAssociationManager` we can override to make it work more efficiently. We will discuss this further in [Advanced Management of To-Many Associations] (#advanced-management-of-to-many-associations).
 
 ### Registering an Association Manager
 
@@ -288,4 +288,3 @@ The default manager implementation extends the `AbstractListAssociationManager`.
 ## Advanced Management of To-One Associations
 
 In some circumstances, you might want to have application code involved when a many-to-one or one-to-one association in your model is updated. In this case you can register a `ToOneAssociationManager`. The default implementation extends `AbstractToOneAssociationManager`.
-
