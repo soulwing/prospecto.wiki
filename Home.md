@@ -8,6 +8,8 @@ This is the place to find documentation on how to use Prospecto.
 * [Using View Templates] (Using-View-Templates)
 * [Cascading View Application] (Cascading-View-Application)
 * [View Template Features] (View-Template-Features)
+* [Value Type Conversion] (Value-Type-Conversion)
+* [View Metadata Handling] (View-Metadata-Handling)
 * [Customizing View Processing] (Customizing-View-Processing)
 * [Best Practices] (Best-Practices)
 * [Theory of Operation] (Theory-of-Operation)
