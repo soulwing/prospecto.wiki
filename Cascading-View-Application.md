@@ -279,7 +279,7 @@ Now suppose our client edits the array of divisions and makes a PUT request with
 
 Our `findAssociate` implementation will find the division with `id=102` and its property values will be replaced with those in the view. The other division in the view will be added to the collection.
 
-## Advanced Management of Indexed Associations
+## Advanced Management of Indexed To-Many Associations
 
 When your model contains an association that uses the `List` type, Prospecto uses an association manager that implements the `ToManyIndexedAssociationManager` interface. When updating the subject list in the model, an indexed association manager maintains the order of the collection so that it matches the order specified in the input view.
 
