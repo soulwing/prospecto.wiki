@@ -200,7 +200,7 @@ The default implementation of `findAssociate` uses `equals` to compare the entit
     return this.id.equals(((Division) obj).id);
 ```
 
-In order to do determine whether a division exists using `equals`, Prospecto must instantiate a new `Division` and inject the properties from the view entity. The entity must have a no-arg constructor (this isn't usually a problem, since JPA requires the same), and the property injection is performed using reflection-based techniques which perform reasonably well in most circumstances. 
+In order to determine whether a division exists using `equals`, Prospecto must instantiate a new `Division` and inject the properties from the view entity. The entity must have a no-arg constructor (this isn't usually a problem, since JPA requires the same), and the property injection is performed using reflection-based techniques which perform reasonably well in most circumstances. 
 
 However, if instances of our model types will have large to-many associations, we may want to override `findAssociate` to avoid some of this overhead.  Let's learn how.
 
