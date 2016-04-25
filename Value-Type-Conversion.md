@@ -32,7 +32,7 @@ Values of a Java `enum` are represented using a string containing the value of `
 
 In JSON, `Date` and `Calendar` values are represented using the epoch offset in milliseconds. In XML, these values are represented using the XML Schema `dateTime` type.
 
-In addition to the types above, Prospecto can treat as a value type almost any Java type that has a well-defined string representation and a means of creating a new instance of a string value; either a public constructor or a public static `valueOf` method. 
+In addition to the types above, Prospecto can treat as a value type almost any Java type that has a well-defined string representation and a means of creating a new instance given a string representation; either a public constructor or a public static `valueOf` method. 
 
 If `MyValueType` has a public constructor that takes a string argument, given an instance _v_ of `MyValueType`, the following must hold true:
 
