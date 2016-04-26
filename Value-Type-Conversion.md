@@ -48,6 +48,129 @@ v.equals(MyValueType.valueOf(v.toString()))
 
 ## Using Custom Value Type Converters
 
+Prospecto's automatic type coercion handles most value types automatically; even those defined in your model, assuming that you can meet the constraints specified in the previous section. However, there are some situations for which you'll need write a custom `ValueTypeConverter`.
+
+* for whatever reason, the value type cannot easily satisfy the requirements for automatic coercion
+* there is more than one legitimate view representation of a value type; e.g. dates, times
+* conversion relies on context; e.g. a converter that needs to know the user's locale
+
+Suppose our model defines a value type to represent monetary values, which includes both a numeric value and a currency. An example of a `Money` type appears below.
+
+```
+public class Money {
+  private final BigDecimal value;
+  private final Currency currency;
+
+  public Money(BigDecimal value, Currency currency) {
+    if (value == null || currency == null) {
+      throw new NullPointerException("value and currency are required");
+    }
+    this.value = value;
+    this.currency = currency;
+  }
+
+  public BigDecimal getValue() { return value; }
+
+  public Currency getCurrency() { return currency; }
+
+  @Override
+  public int hashCode() { return Objects.hash(value, currency); }
+
+  @Override
+  public boolean equals(Object obj) {
+    if (obj == this) return true;
+    if (!(obj instanceof Money)) return false;
+    Money that = (Money) obj;
+    return Objects.equals(this.value, that.value)
+        && Objects.equals(this.currency, that.currency);
+  }
+}
+```
+
+Like any good value type, an instance of `Money` is immutable after it is created, it exposes its component properties via accessors, and it implements `equals` and `hashCode` appropriately.
+
+What about `toString`? Can't our `Money` type have an implementation that incorporates the value and the currency? The exact format of a monetary value varies a great deal depending on locale. In order to produce a proper string representation, we'll need the user's locale as context for choosing the right format.
+
+If we wanted to write a custom `ValueTypeConverter` for our `Money` type, it could be written as follows.
+
+```
+public class MoneyConverter implements ValueTypeConverter {
+
+  public static final char DEFAULT_DELIMITER = '|';
+
+  private char delimiter = DEFAULT_DELIMITER;
+
+  @Override
+  public boolean supports(Class<?> type) {
+    return Money.class.isAssignableFrom(type);
+  }
+
+  @Override
+  public Class<?> getType() {
+    return Money.class;
+  }
+
+  @Override
+  public Object toViewValue(Object modelValue, ViewContext context)
+      throws Exception {
+    Money money = (Money) modelValue;
+    Currency currency = money.getCurrency();
+    Locale locale = context.get(Locale.class);
+    StringBuilder sb = new StringBuilder();
+
+    NumberFormat format = NumberFormat.getCurrencyInstance(locale);
+    format.setCurrency(currency);
+    sb.append(format.format(money.getValue()));
+    sb.append(delimiter);
+    sb.append(currency.getCurrencyCode());
+    sb.append(delimiter);
+    sb.append(currency.getSymbol());
+    return sb.toString();
+  }
+
+  @Override
+  public Object toModelValue(Object viewValue, ViewContext context)
+      throws Exception {
+    String text = (String) viewValue;
+    int i = text.indexOf(delimiter);
+    if (i == -1) {
+      throw new IllegalArgumentException("invalid money representation");
+    }
+    String number = text.substring(0, i);
+
+    int j = text.indexOf(delimiter, i + 1);
+    if (j == -1) {
+      j = text.length();
+    }
+
+    String currencyCode = text.substring(i + 1, j);
+    Currency currency = Currency.getInstance(currencyCode);
+    Locale locale = context.get(Locale.class);
+
+    NumberFormat format = NumberFormat.getCurrencyInstance(locale);
+    format.setCurrency(currency);
+    Number value = format.parse(number);
+    return new Money(BigDecimal.valueOf(value.doubleValue()), currency);
+  }
+
+  public char getDelimiter() { return delimiter; }
+
+  public void setDelimiter(char delimiter) { this.delimiter = delimiter; }
+}
+```
+
+This converter produces a view representation with a formatted currency value, along with additional details such as the international currency code, and the symbol used to represent the currency. When converting the view representation, it parses the input value to determine the numeric value and currency.
+
+When formatting or parsing a value, it gets a `Locale` object from the view context. We could easily put the server's locale into the view context when we create it. Later, we'll see how to arrange to put the client's locale into the view context as we're processing a template to generate or apply a view.
+
+> This example is a bit contrived. A client probably wouldn't want a formatted currency value, since the client will likely need to perform other calculations using the numeric value. We could make our `Money` type have a `toString` that produces a string representation containing the unscaled numeric value, along with the scale, and the international currency code. We could similarly make a `valueOf` that takes such a string representation and parses to create a `Money` instance. Then Prospecto's automatic type coercion would do all of the work for us.
+
+If we want our converter to be used for all instances of the `Money` value type, wherever they appear in our model, we 
+register our converter with the view context.
+
+
+
+
 
 
 ### Date Type Converter
