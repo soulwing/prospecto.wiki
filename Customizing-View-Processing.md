@@ -1,10 +1,28 @@
-This section will describe the various listener types available and how they can be used to customize view processing.  All listener subtypes are registered with your application's `ViewContext`; simply call `getListeners` and append your listeners to the returned collection in the order in which you wish them to be invoked.
+This section will describe the various listener types available and how they can be used to customize view processing.
 
+* [Listeners and the View Context] (#listeners-and-the-view-context)
 * [View Node Listeners] (#view-node-listeners)
 * [View Node Acceptors] (#view-node-acceptors)
 * [View Node Property Interceptors] (#view-node-property-interceptors)
 * [View Node Entity Listeners] (#view-node-entity-listeners)
 * [View Traversal Listeners] (#view-traversal-listeners)
+
+## Listeners and the View Context
+
+All listener subtypes are registered with your application's `ViewContext`; simply call `getListeners` and append your listeners to the returned collection in the order in which you wish them to be invoked.  A given listener object can implement any number of Prospecto's `ViewListener` subtypes. When notifying listeners about a particular view processing event, Prospecto asks the view context for all listeners the implement a given listener interface; it then invokes those listeners in the order in which they appear in the context's listener collection.
+
+Each of the listener events (the object that is passed to a listener method) contains a reference to the view context for the view processing cycle in progress. The context available to the event is scoped. 
+
+* In `ViewTraversalEvent` instances the scope is the current view processing cycle. This scope is activated at the start of a view processing cycle, and remains active until that cycle is completed.
+* In `ViewNodeEvent`, `ViewNodePropertyEvent`, and `ViewEntityListener` instances, the scope is the current template node. This scope is activated when visitation of a template node begins during a traversal and remains active until all children of that node have been visited.
+
+In a `ViewNodeAcceptor` the scope that is active when the acceptor is invoked is the scope associated with the parent node. Assuming that every registered acceptor accepts a given node, visitation of the node begins with the creation of a new scope for that node. In a `ViewNodeListener` the active scope is that associated with subject node of the event. 
+
+Objects that you `put` into the context remain available for as long as the scope in which those objects were added to the context remains active. This allows a pre-traversal listener to put objects into scope that are available to all other listeners. Any view node listener can put objects into scope that remain available to all descendants of any given node in the template.
+
+Think of the view context as a stack of scopes; each time we start to visit a subtree in a view template, a new scope is pushed onto the stack, and remains there until the stack is popped (after the subtree has been visited). At the bottom of the stack are any scopes that you added to the view context yourself (e.g. using `appendScope`) outside of any view processing cycle. When retrieving an object from the context using any of the `get` methods, the context searches the scopes starting at the top of the stack and continuing until either the requested object is found or until all scopes have searched. Just like local variables in a Java method, objects that put into a scope can cast a "shadow" over objects put into scopes that were active earlier in the lifecycle.
+
+Listener implementations can exploit the context to build up complex view processing behaviors; one listener can set up context for other listeners to recognize and take action.
 
 ## View Node Listeners
 
@@ -75,6 +93,5 @@ public interface ViewPostTraversalListener extends ViewListener {
 ```
 
 The properties of the event passed to the listener method can be used to identify the subject template and the view processing mode (generate or apply). The view context that is passed to the event is scoped to the traversal that just ended. It contains all of the configuration of your application's view context, along with any objects added to the context by pre-traversal listeners.
-
 
 
