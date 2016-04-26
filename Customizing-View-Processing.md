@@ -94,5 +94,5 @@ public interface ViewPostTraversalListener extends ViewListener {
 }
 ```
 
-The properties of the event passed to the listener method can be used to identify the subject template and the view processing mode (generate or apply). The view context that is passed to the event is scoped to the traversal that just ended. It contains all of the configuration of your application's view context, along with any objects added to the context by pre-traversal listeners.
+The event passed to a post-traversal listener is the same as that described for a pre-traversal listener. The view context that in a post-traversal event contains all of the configuration of your application's view context, along with any objects added to the context by pre-traversal listeners.
 
