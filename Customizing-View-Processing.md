@@ -4,7 +4,7 @@ This section will describe the various listener types available and how they can
 * [View Node Acceptors] (#view-node-acceptors)
 * [View Node Property Interceptors] (#view-node-property-interceptors)
 * [View Node Entity Listeners] (#view-node-entity-listeners)
-* [View Traversal Listeners] (#view-traversal-listners)
+* [View Traversal Listeners] (#view-traversal-listeners)
 
 ## View Node Listeners
 
