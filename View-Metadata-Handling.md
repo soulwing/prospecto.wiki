@@ -15,7 +15,7 @@ ViewTemplate MY_TEMPLATE = ViewTemplateBuilderProducer
     .build();
 ```
 
-Underneath the covers, Prospecto uses the `LiteralValueMetadataHandler` included in the API module to "produce" literal metadata values in a view.
+Underneath the covers, Prospecto uses the `LiteralMetadataHandler` included in the API module to "produce" literal metadata values in a view.
 
 This example uses a literal string as a value, but any instance of a [coercible value type] (Value-Type-Conversion#value-type-coercion) can be used as a literal metadata value.
 
