@@ -12,7 +12,7 @@ This section will describe the various listener types available and how they can
 
 All listener subtypes are registered with your application's `ViewContext`; simply call `getListeners` and append your listeners to the returned collection in the order in which you wish them to be invoked.  
 
-A given listener object can implement any number of Prospecto's `ViewListener` subtypes. When notifying listeners about a particular view processing event, Prospecto asks the view context for all listeners the implement a given listener interface; it then invokes those listeners in the order in which they appear in the context's listener collection.
+A given listener object can implement any number of Prospecto's `ViewListener` sub-interfaces. When notifying listeners about a particular view processing event, Prospecto asks the view context for all listeners the implement a given listener interface; it then invokes those listeners in the order in which they appear in the context's listener collection.
 
 Each of the listener event object types (the argument to a listener method) contains a reference to the view context for the view processing cycle in progress. The context available to the event is scoped. 
 
@@ -21,11 +21,11 @@ Each of the listener event object types (the argument to a listener method) cont
 
 In a `ViewNodeAcceptor` the scope that is active when the acceptor is invoked is the scope associated with the parent node. Assuming that every registered acceptor accepts a given node, visitation of the node begins with the creation of a new scope for that node. In a `ViewNodeListener` the active scope is that associated with subject node of the event. 
 
-Objects that you `put` into the context remain available for as long as the scope in which those objects were added to the context remains active. This allows a pre-traversal listener to put objects into scope that are available to all other listeners. Any view node listener can put objects into scope that remain available to all descendants of any given node in the template.
+Objects that you `put` into the context remain available for as long as the scope in which those objects were added to the context remains active. This allows a pre-traversal listener to put objects into scope that are available to all other listeners. Any view node listener can put objects into scope that remain available to all descendants of any given node in the template. Listener implementations can exploit the context to build up complex view processing behaviors; one listener can set up context for other listeners to recognize and take action.
 
 Think of the view context as a stack of scopes; each time we start to visit a subtree in a view template, a new scope is pushed onto the stack and remains there until the stack is popped (after the subtree has been visited). At the bottom of the stack are any scopes that you added to the view context yourself (e.g. using `appendScope`) outside of any view processing cycle. When retrieving an object from the context using any of the `get` methods, the context searches the scopes starting at the top of the stack and continuing until either the requested object is found or until all scopes have searched. Just like local variables in a Java method, objects that put into a scope can cast a "shadow" over objects put into scopes that were active earlier in the lifecycle.
 
-Listener implementations can exploit the context to build up complex view processing behaviors; one listener can set up context for other listeners to recognize and take action.
+In addition to the stack of scopes, the view context also keeps track of the sequence of view nodes and model types that are encountered as a view template is traversed. The sequence of view node names is available via the view context's `currentViewPath` and `currentViewPathAsString` methods; the sequence of model types is available via the context's `currentModelPath` method. These paths can be useful in some listener implementations.
 
 ## View Node Listeners
 
