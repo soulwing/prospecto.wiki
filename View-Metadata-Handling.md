@@ -8,7 +8,6 @@ Prospecto views can include arbitrary metadata values. A metadata value is produ
 Sometimes, you just want to include a simple literal metadata value in your view. For this purpose, the template builder includes a view `meta` method overloads that define a simple metadata value. It's easy to use in a view template.
 
 ```
-```
 ViewTemplate MY_TEMPLATE = ViewTemplateBuilderProducer
     .object(MyModel.class)
         .meta("myMetaValue", "some metadata value")
