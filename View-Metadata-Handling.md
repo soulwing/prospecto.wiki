@@ -27,7 +27,7 @@ public interface MetadataHandler {
 }
 ```
 
-The `MetaNode` instance is the template node itself. It is immutable, but you might associate attributes with it influence the handler's behavior. The `parentModel` is an instance of the model type associated with the parent view node. It also gets a reference to the view context, into which you can place other objects needed in the handler implementation.
+The `MetaNode` instance is the template node itself. It is immutable, but you might associate attributes with it that influence the handler's behavior. The `parentModel` is an instance of the model type associated with the parent view node. Each handler method also gets a reference to the view context, into which you can place other objects needed in the handler implementation.
 
 You might use properties of the parent model object to derive the metadata value in `produceValue`.  Or your `consumeValue` implementation might set properties of the model that aren't handled directly by Prospecto when a view is applied to update the model.
 
