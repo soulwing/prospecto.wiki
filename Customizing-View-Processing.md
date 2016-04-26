@@ -66,7 +66,7 @@ During view processing, a `ViewNodePropertyListener` is notified when
 * a view value has been derived for a model property during view generation
 * a model value has been derived for a view property during view application
 
-A listener that wishes to be notified when property values are derived implements the `ViewNodePropertyListener` interface.
+A listener that wishes to be notified when values are derived implements the `ViewNodePropertyListener` interface.
 
 ```
 public interface ViewNodePropertyListener extends ViewListener {
