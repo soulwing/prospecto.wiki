@@ -107,7 +107,20 @@ During view application, the first interceptor's `willInjectValue` method is inv
 
 ## View Node Entity Listeners
 
-As model associations are updated during view application, entity listeners are notified as model instances are created or discarded.
+As model associations are updated during view application, `ViewNodeEntityListener` instances are notified whenever a model instances is created or discarded.  A listener that wishes to receive these notifications implements the `ViewNodeEntityListener` interface.
+
+```
+public interface ViewNodeEntityListener extends ViewListener {
+
+  void entityCreated(ViewNodePropertyEvent event);
+  void entityDiscarded(ViewNodePropertyEvent event);
+
+}
+```
+
+The typical application for a listener of this type is to notify a persistence framework when a new instance of an entity type is created, or when an existing instance is no longer needed and can be deleted. When using JPA, this is usually unnecessary, because JPA's cascading features can be used instead. However, if you're using another framework for persistence, or if you just don't want to enable the cascading features of your JPA provider, you can register a listener of this type with the view context.
+
+The event that is passed to your listener method identifies the source template node for the event. The `model` property of the event is the model object associated with the parent view node. The `value` property is the subject entity that was created or that is no longer needed. Events of this type are generated only during view application.
 
 ## View Traversal Listeners
 
