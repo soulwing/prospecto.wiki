@@ -9,9 +9,11 @@ This section will describe the various listener types available and how they can
 
 ## Listeners and the View Context
 
-All listener subtypes are registered with your application's `ViewContext`; simply call `getListeners` and append your listeners to the returned collection in the order in which you wish them to be invoked.  A given listener object can implement any number of Prospecto's `ViewListener` subtypes. When notifying listeners about a particular view processing event, Prospecto asks the view context for all listeners the implement a given listener interface; it then invokes those listeners in the order in which they appear in the context's listener collection.
+All listener subtypes are registered with your application's `ViewContext`; simply call `getListeners` and append your listeners to the returned collection in the order in which you wish them to be invoked.  
 
-Each of the listener events (the object that is passed to a listener method) contains a reference to the view context for the view processing cycle in progress. The context available to the event is scoped. 
+A given listener object can implement any number of Prospecto's `ViewListener` subtypes. When notifying listeners about a particular view processing event, Prospecto asks the view context for all listeners the implement a given listener interface; it then invokes those listeners in the order in which they appear in the context's listener collection.
+
+Each of the listener event object types (the argument to a listener method) contains a reference to the view context for the view processing cycle in progress. The context available to the event is scoped. 
 
 * In `ViewTraversalEvent` instances the scope is the current view processing cycle. This scope is activated at the start of a view processing cycle, and remains active until that cycle is completed.
 * In `ViewNodeEvent`, `ViewNodePropertyEvent`, and `ViewEntityListener` instances, the scope is the current template node. This scope is activated when visitation of a template node begins during a traversal and remains active until all children of that node have been visited.
@@ -93,5 +95,4 @@ public interface ViewPostTraversalListener extends ViewListener {
 ```
 
 The properties of the event passed to the listener method can be used to identify the subject template and the view processing mode (generate or apply). The view context that is passed to the event is scoped to the traversal that just ended. It contains all of the configuration of your application's view context, along with any objects added to the context by pre-traversal listeners.
-
 
