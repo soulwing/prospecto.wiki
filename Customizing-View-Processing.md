@@ -8,11 +8,35 @@ This section will describe the various listener types available and how they can
 
 ## View Node Listeners
 
-During view processing a `ViewNodeListener` is notified _after_ a template node has been visited.
+During view processing a `ViewNodeListener` is notified _after_ a template node has been visited. In order to be notified of these events, your listener implements the `ViewNodeListener` interface.
+
+```
+public interface ViewNodeListener extends ViewListener {
+
+  void nodeVisited(ViewNodeEvent event);
+
+}
+```
+
+The event passed to the listener method identifies the subject view node and the view processing mode (view generation or view application), along with a model and view context.
+
+The model that is included in the event depends on the processing mode. During view generation, it is the model object associated with the parent view node. During view application, it is a `ViewEntity` that represents the model object associated with the parent node. When the parent node is an array, the model is the "current" element in the iteration over all elements in the associated collection.
 
 ## View Node Acceptors
 
-During view processing a `ViewNodeAcceptor` is notified _before_ a template node is visited, and is allowed to determine whether the node will be visited.
+During view processing a `ViewNodeAcceptor` is notified _before_ a template node is visited, and is allowed to determine whether the node will be visited. In order to be notified of these events, your listener implements the `ViewNodeAcceptor` interface.
+
+```
+public interface ViewNodeListener extends ViewListener {
+
+  boolean shouldVisitNode(ViewNodeEvent event);
+
+}
+```
+
+The event passed to this listener is exactly the same as that passed to a `ViewNodeListener`.
+
+An implementation of the listener method can determine whether any given view node will be visited. During view processing, Prospecto consults the registered acceptors, in order, starting with the first configured acceptor. If all acceptors return `true` then the subject node will be visited. The first acceptor to return `false` effectively vetoes visitation of the node. If the node is not visited, the entire view subtree that it represents will be omitted from the view. This characteristic feature of acceptors makes them ideally suited for use in view filtering.
 
 ## View Node Property Interceptors
 
@@ -51,7 +75,6 @@ public interface ViewPostTraversalListener extends ViewListener {
 ```
 
 The properties of the event passed to the listener method can be used to identify the subject template and the view processing mode (generate or apply). The view context that is passed to the event is scoped to the traversal that just ended. It contains all of the configuration of your application's view context, along with any objects added to the context by pre-traversal listeners.
-
 
 
 
