@@ -34,13 +34,13 @@ In JSON, `Date` and `Calendar` values are represented using the epoch offset in 
 
 In addition to the types above, Prospecto can treat as a value type almost any Java type that has a well-defined string representation and a means of creating a new instance given a string representation; either a public constructor or a public static `valueOf` method. 
 
-If `MyValueType` has a public constructor that takes a string argument, given an instance _v_ of `MyValueType`, the following must hold true:
+`MyValueType` is _coercible_ if it has a public constructor that takes a single string argument, and if, given an instance _v_ of `MyValueType`, the following is true:
 
 ```
 v.equals(new MyValueType(v.toString()))
 ```
 
-Similarly, if `MyValueType` has a public static `valueOf` method that takes a string argument, given an instance _v_ of `MyValueType`, the following must hold true:
+`MyValueType` is also coercible if it has a public static `valueOf` method that takes a string argument, and if, given an instance _v_ of `MyValueType`, the following is true:
 
 ```
 v.equals(MyValueType.valueOf(v.toString()))
