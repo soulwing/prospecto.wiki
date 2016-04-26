@@ -30,7 +30,7 @@ Most of these types have obvious view representations using a string, number, or
 
 Values of a Java `enum` are represented using a string containing the value of `name()` for an instance in the enumeration.
 
-In JSON, `Date` and `Calendar` values are represented using the epoch offset in milliseconds. In XML, these values are represented using the XML Schema `dateTime` type.
+In JSON, `Date` and `Calendar` values are represented using the epoch offset in milliseconds. In XML, these values are represented using the XML Schema `dateTime` type. When coercing a view representation to model property for one of these types, if the view value is a number, it is assumed to be the epoch offset in milliseconds. If the view value is a string, it assumed to use the XML Schema `dateTime` type format.
 
 In addition to the types above, Prospecto can treat as a value type almost any Java type that has a well-defined string representation and a means of creating a new instance given a string representation; either a public constructor or a public static `valueOf` method. 
 
