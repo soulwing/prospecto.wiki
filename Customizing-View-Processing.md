@@ -74,6 +74,7 @@ public interface ViewNodePropertyListener extends ViewListener {
   void propertyVisited(ViewNodePropertyEvent event);
 
 }
+```
 
 The event object contains a reference to the source view node for the event, the view processing mode, a model object, and the view context. The view node can be used to identify the subject model property for the event.
 
