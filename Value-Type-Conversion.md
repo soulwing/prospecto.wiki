@@ -3,7 +3,7 @@ This section describe the inherent type coercion capabilities for view value typ
 * [What is a Value Type?] (#what-is-a-value-type)
 * [Value Type Coercion] (#value-type-coercion)
 * [Using Custom Value Type Converters] (#using-custom-value-type-converters)
-* [Converters Included with Prospecto] (#converters-included-with-prospecto)
+* [Converters Included in the API] (#converters-included-in-the-api)
   * [Date Type Converter] (#date-type-converter)
   * [Calendar Type Converter] (#calendar-type-converter)
   * [Property-Extracting Value Type Converter] (#property-extracting-value-type-converter)
@@ -190,21 +190,85 @@ public class ViewContextProducerBean {
 For situations in which we only want to use a converter for a specific value in a view template, the template builder provides the `converter` method.
 
 ```
-ViewTemplate ITEM_DETAILS = ViewTemplateBuilderProducer
+ViewTemplate CATALOG_ITEM_DETAILS = ViewTemplateBuilderProducer
     .object(CatalogItem.class)
         .value("id")
         .value("description")
         .value("price")
-            .converter(MoneyConverter.class)
+            .converter(MoneyConverter.class, "delimiter", '/')
         .end()
     .build()
+```
 
+This example shows a template for an item in a catalog. The `price` value uses our `MoneyConverter` type. Just for the purpose of illustration, we included a property value for the converter's `delimiter` property. The `converter` method allows you to specify arbitrary name-value pairs for injection into the converter instance when it is created. Additionally, any `@PostConstruct` methods in the converter class will invoked after the converter has been created and properties have been injected.
 
+## Converters Included in the API
 
-
+Prospecto includes a few useful converters as part of the API module.
 
 ### Date Type Converter
 
+The `DateTypeConverter` goes beyond the built-in automatic coercion support for `Date` types, allowing you to specify a specific format for a date. When using the `DateTypeConverter`, model values of `Date` types will always be represented as strings in a view. The converter provides several pre-defined formats that you can use, or you can specify your own format using the syntax specified for `java.text.SimpleDateFormat`.
+
+The following shows an example of using an explicit date converter in a template.
+
+```
+ViewTemplate PLAYER_DETAIL = ViewTemplateBuilderProducer
+    .object(Player.class)
+       .value("id")
+       .value("version")
+       .value("surname")
+       .value("givenNames")
+       .value("birthDate")
+           .converter(DateTypeConverter.class, 
+               "format", DateTypeConverter.Format.ISO8601_DATE)
+       .end()       
+    .build()
+```
+
+This converter has many configurable properties that can be used to handle the almost any date conversion scenario.  
+See the [Javadocs] (http://soulwing.github.io/prospecto/prospecto-api/apidocs/org/soulwing/prospecto/api/converter/DateTypeConverter.html) for full details.
+
+Like any other converter, you can register an instance of `DateTypeConverter` with the view context and it will apply to all instances of `Date` (including its subtypes) in your model. Simply append an appropriately configured instance of a date formatter to the view context's `valueTypeConverters` collection.
+
 ### Calendar Type Converter
 
+The `CalendarTypeConverter` supports the JDK's `Calendar` type, with all of the same configuration options as `DateTypeConverter`.
+
 ### Property-Extracting Value Type Converter
+
+This converter allows you to include a value in a view that is one property of a complex model type. A value node with this type cannot be used to update the model. It is typically used for situations in which you want to include some detail from an associated model object, but you don't want or need to use an `object` or `reference` in the view.
+
+In our example [Domain Model] (Using-View-Templates#domain-model), a `Team` has a `Manager`. Suppose we wanted to make a template for a team summary view that includes the name of the manager.  Using `reference` in the template, we could incorporate the properties of the manager in our view.
+
+```
+ViewTemplate TEAM_SUMMARY = ViewTemplateBuilderProducer
+   .object(Team.class)
+       .value("id")
+       .value("name")
+       .reference("manager", Contact.class)
+           .value("id")
+           .value("surname")
+           .value("givenNames")
+           .end()
+       .end()
+   .build()
+```
+
+But what if we only wanted the manager's name, as a string?  That's where `PropertyExtractingValueTypeConverter` is useful. It will allow us to instead write our template as follows.
+
+```
+ViewTemplate TEAM_SUMMARY = ViewTemplateBuilderProducer
+   .object(Team.class)
+       .value("id")
+       .value("name")
+       .value("manager")
+           .converter(PropertyExtractingValueTypeConverter.class,
+               "propertyName", "displayName")
+       .end()
+   .build()
+```
+
+The value that will be incorporated in the view for the manager is the return value of `getDisplayName`. This could be implemented to concatenate the manager's first given name and surname.
+
+The value returned by the model accessor specified by the converter's configured `propertyName` must be coercible; i.e. it must meet the requirements described in [Value Type Coercion] (#value-type-coercion). In this example, the accessor for `displayName` would typically return `String`.
