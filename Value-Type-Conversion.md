@@ -166,8 +166,38 @@ When formatting or parsing a value, it gets a `Locale` object from the view cont
 > This example is a bit contrived. A client probably wouldn't want a formatted currency value, since the client will likely need to perform other calculations using the numeric value. We could make our `Money` type have a `toString` that produces a string representation containing the unscaled numeric value, along with the scale, and the international currency code. We could similarly make a `valueOf` that takes such a string representation and parses to create a `Money` instance. Then Prospecto's automatic type coercion would do all of the work for us.
 
 If we want our converter to be used for all instances of the `Money` value type, wherever they appear in our model, we 
-register our converter with the view context.
+register our converter with the view context. As described in [Best Practices] (Best-Practices#use-a-cdi-producer-to-create-the-view-context), we typically create and configure the `ViewContext` using a CDI producer method.
 
+```
+@ApplicationScoped
+public class ViewContextProducerBean {
+
+  @Produces
+  @ApplicationScoped
+  public ViewContext newContext() {
+    ViewContext context = ViewContextProducer.newContext();
+ 
+    context.getValueTypeConverters().append(new MoneyConverter());
+
+    // other configuration here
+
+    return context;
+  }
+
+}
+```
+
+For situations in which we only want to use a converter for a specific value in a view template, the template builder provides the `converter` method.
+
+```
+ViewTemplate ITEM_DETAILS = ViewTemplateBuilderProducer
+    .object(CatalogItem.class)
+        .value("id")
+        .value("description")
+        .value("price")
+            .converter(MoneyConverter.class)
+        .end()
+    .build()
 
 
 
