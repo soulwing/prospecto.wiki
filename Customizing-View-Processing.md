@@ -40,7 +40,7 @@ The properties of the event passed to the listener method can be used to identif
 
 The view context that is passed to the event is scoped to the traversal that is about to begin. It contains all of the configuration of your application's view context, but it can be safely modified while a view is being processed. Objects that you `put` into this context will be available throughout the view processing cycle. After the view processing cycle is ended (i.e. when a view has been generated or an input view has been applied to update a model), this scoped context is discarded, so there's no need to explicitly remove the items you put into the context.
 
-For those circumstances where your application does need to perform some (for example cleanup) work after each view processing cycle, you can create a post-traversal listener.  A post-traversal listener is notified after a view processing cycle is completed. In order to listen for post-traversal events, your listener implements the `ViewPostTraversalListener` interface.
+For those circumstances where your application does need to perform some (for example cleanup) work after each view processing cycle, you can create a post-traversal listener.  A post-traversal listener is notified _after_ a view processing cycle is completed. In order to listen for post-traversal events, your listener implements the `ViewPostTraversalListener` interface.
 
 ```
 public interface ViewPostTraversalListener extends ViewListener {
