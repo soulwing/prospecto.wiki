@@ -82,7 +82,28 @@ The model that is included in the event depends on the processing mode. During v
 
 ## View Node Property Interceptors
 
-During view processing, a `ViewNodePropertyInterceptor` can transform model values before they put into a view (during view generation) or transform view values before they are injected into a target model (during view application).
+During view processing, a `ViewNodePropertyInterceptor` can transform model values before they put into a view (during view generation) or transform view values before they are injected into a target model (during view application).  Property interceptors are similar to [Value Type Converters] (Value-Type-Converters) but more powerful.
+
+Property interceptors implement the `ViewNodePropertyInterceptor` interface.
+
+```
+public interface ViewNodePropertyInterceptor extends ViewListener {
+
+  Object didExtractValue(ViewNodePropertyEvent event);
+  Object willInjectValue(ViewNodePropertyEvent event);
+
+}
+```
+
+When Prospecto needs to derive a value during view processing, if any interceptor is registered, it invokes each of the context's property interceptors in order, starting with the first registered interceptor.
+
+During view generation, the first interceptor's `didExtractValue` method is invoked. In the event object, it receives the value that was retrieved from the model. It can return the model value that was passed to it in the event, or it can transform the model value in some manner; e.g. replace it with a different object. Subsequent interceptors receive in the event the value that was returned by the preceding interceptor. When all interceptors have been invoked, the value returned by the last interceptor is considered the _derived_ model value. This value is then subjected to [Value Type Conversion] (Value-Type-Conversion) and/or [coercion] (Value-Type-Conversion#value-type-coercion) before being placed into the resulting view.
+
+During view application, the first interceptor's `willInjectValue` method is invoked. In the event object, it receives the value that was present in the view. It can return the view value that was passed to it in the event, or it can transform the value in some manner; e.g. replace it with a different object. Subsequent interceptors receive in the event the value that was returned by the preceding interceptor. When all interceptors have been invoked, the value returned by the last interceptor is considered the _derived_ view value. This value is then subjected to [Value Type Conversion] (Value-Type-Conversion) and/or [coercion] (Value-Type-Conversion#value-type-coercion) before being injected into the model to which the input view is being applied.
+
+
+
+
 
 ## View Node Entity Listeners
 
