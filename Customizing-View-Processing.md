@@ -59,6 +59,26 @@ The event passed to this listener is exactly the same as that passed to a `ViewN
 
 An implementation of the listener method can determine whether any given view node will be visited. During view processing, Prospecto consults the registered acceptors, in order, starting with the first configured acceptor. If all acceptors return `true` then the subject node will be visited. The first acceptor to return `false` effectively vetoes visitation of the node. If the node is not visited, the entire view subtree that it represents will be omitted from the view. This characteristic feature of acceptors makes them ideally suited for use in view filtering.
 
+## View Node Property Listeners
+
+During view processing, a `ViewNodePropertyListener` is notified when
+
+* a view value has been derived for a model property during view generation
+* a model value has been derived for a view property during view application
+
+A listener that wishes to be notified when property values are derived implements the `ViewNodePropertyListener` interface.
+
+```
+public interface ViewNodePropertyListener extends ViewListener {
+
+  void propertyVisited(ViewNodePropertyEvent event);
+
+}
+
+The event object contains a reference to the source view node for the event, the view processing mode, a model object, and the view context. The view node can be used to identify the subject model property for the event.
+
+The model that is included in the event depends on the processing mode. During view generation, it is the model object associated with the parent view node. During view application, it is a `ViewEntity` that represents the model object associated with the parent node. When the parent node is an array, the model is the "current" element in the iteration over all elements in the associated collection.
+
 ## View Node Property Interceptors
 
 During view processing, a `ViewNodePropertyInterceptor` can transform model values before they put into a view (during view generation) or transform view values before they are injected into a target model (during view application).
@@ -96,4 +116,3 @@ public interface ViewPostTraversalListener extends ViewListener {
 ```
 
 The event passed to a post-traversal listener is the same as that described for a pre-traversal listener. The view context that in a post-traversal event contains all of the configuration of your application's view context, along with any objects added to the context by pre-traversal listeners.
-
