@@ -9,12 +9,11 @@ Suppose we have a legacy implementation of our RESTful web service API that uses
 
 The DTO classes form a hierarchy that is generally parallel to the class hierarchy of the domain model. So for each of our domain model entity types, we'll likely find a corresponding DTO. The DTOs are usually designed so that they form a tree-shaped graph of instances, or more precisely a directed acyclic graph.
 
-If we were going to have a "view" of the teams in a division in our domain model, we'd likely end up with a graph of DTO instances that looks something like the following.
+If we were going to have a "view" of the teams in a division in our domain model using data transfer objects, we'd likely end up with a graph of DTO instances that looks something like the following.
 
 ![DTO Example] (figures/DTO-Example.png)
 
 ## Migrating from Jackson JSON with Data Transfer Objects
 
 ## Migrating from JAXB with Data Transfer Objects
-
 
