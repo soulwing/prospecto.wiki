@@ -15,6 +15,6 @@ If we were going to have a "view" of the teams in a division in our domain model
 
 ## Migrating from Jackson JSON with Data Transfer Objects
 
-## Migrating from JAXB-annotated Data Transfer Objects
+## Migrating from JAXB with Data Transfer Objects
 
 
