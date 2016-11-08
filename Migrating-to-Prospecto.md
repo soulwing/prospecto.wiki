@@ -140,4 +140,26 @@ You could also apply these annotations to the `getManager` method instead applyi
 
 ## Migrating from JAXB with Data Transfer Objects
 
-TODO
+If you're using JAXB to serialize/deserialize your DTOs as XML, you'll use Prospecto's JAXB module (`prospecto-jaxb`) and add an additional JAXB annotations to your DTO so that JAXB can delegate the handling of `View` objects to Prospecto.
+
+```
+public class TeamDTO {
+  private Long id;
+  private Long version;
+  private String name;
+
+  @XmlJavaTypeAdapter(ViewAdapter.class)
+  private ContactDTO manager;
+
+  public Long getId() { return id; }
+  public void setId(Long id) { this.id = id; }
+  public Long getVersion() { return version; }
+  public void setVersion(Long version) { this.version = version; }
+  public String getName() { return name; }
+  public void setName(String name) { this.name = name; }
+  public ContactDTO getManager() { return manager; }
+  public void setManager(ContactDTO manager) { this.manager = manager; }
+}
+```
+
+This annotation could also be applied to the `getManager` method.
