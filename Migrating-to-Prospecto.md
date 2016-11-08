@@ -69,10 +69,59 @@ ViewTemplate CONTACT_DETAILS = ViewTemplateBuilderProducer
 In the `TeamDTO` we'd change the type for the `manager` property from `ContactDTO` to `View`.
 
 ```
+ CONTACT_DETAILS.createApplicator(teamDto.getManager(), viewContext)```
+
+When setting the `manager` property of a `TeamDTO` from the corresponding property of a `Team`, we'd generate a view.
+
+```
+teamDto.setManager(CONTACT_DETAILS.generateView(team.getManager(), viewContext));
+```
+
+When updating the `manager` property of a `Team`, we need to think about whether the team object _owns_ the manager in the sense that it would/should create/update/delete the manager when the team is created/updated/deleted, or whether the team simply holds a reference to a manager object that has a lifecycle of its own. Generally, for any association that is _one-to_ (i.e. one-to-one or one-to-many) one side of the association owns the object and is responsible for the lifecycle of the associated object. For a _many-to_ association (i.e. many-to-one or many-to-many) the relationship is weaker -- one side of the association simply holds a reference to the other object.
+
+The answer to this question of ownership determines how we should handle a request to create or update the team represented by our `TeamDTO` should handle the association to the `manager` view. Since in this model, the question could reasonably be answered either way, let's consider both cases.
+
+### Updating a Many-to-One Association between a DTO and a View
+
+If the relationship between `TeamDTO` and the `manager` property is many-to-one, then when we use the DTO to update a team we'll need to resolve a reference to the manager.
+
+```
+Contact manager = (Contact) CONTACT_DETAILS.createApplicator(teamDto.getManager(), viewContext).resolve();
+team.setManager(manager);
+```
+
+### Updating a One-to-One Association between a DTO and a View
+
+If the relationship between `TeamDTO` and the `manager` property is one-to-one, then we'll need to either create or update the manager when using the DTO to update a team.
+
+```
+ViewApplicator applicator = CONTACT_DETAILS.createApplicator(teamDto.getManager(), viewContext);
+if (team.getManager() == null) {
+  team.setManager((Contact) applicator.create());
+}
+else {
+  applicator.update(team.getManager());
+}
+```
+
+### Updating a To-Many Association Between a DTO and a View
+
+The same principles used for _to-one_ associations apply where the DTO has a _to-many_ association to a view. If the relationship is one-to-many, you'll need to update the collection on one side of the association to create/update 
+instances of associate objects. If the the relationship is many-to-many, you'll need to update the collection on one
+side of the relationship to contain the appropriate collection of references. The `ViewApplicator` provides methods for handling each of these cases for different kinds of collections.
+
+## Migrating from Jackson JSON with Data Transfer Objects
+
+If you're using Jackson JSON to serialize/deserialize your DTOs as JSON text, you'll use Prospecto's Jackson module (`prospecto-jackson`) and add some additional Jackson annotations to your DTO so that Jackson can delegate the handling of `View` objects to Prospecto.
+
+```
 public class TeamDTO {
   private Long id;
   private Long version;
   private String name;
+
+  @JsonSerialize(using = ViewSerializer.class)
+  @JsonDeserialize(using = ViewDeserializer.class)
   private ContactDTO manager;
 
   public Long getId() { return id; }
@@ -81,20 +130,13 @@ public class TeamDTO {
   public void setVersion(Long version) { this.version = version; }
   public String getName() { return name; }
   public void setName(String name) { this.name = name; }
-  public View getManager() { return manager; }
-  public void setManager(View manager) { this.manager = manager; }
+  public ContactDTO getManager() { return manager; }
+  public void setManager(ContactDTO manager) { this.manager = manager; }
 }
 ```
 
-When setting the `manager` property of a `TeamDTO` from the corresponding property of a `Team`, we'd generate a view.
-
-```
-teamDto.setManager(CONTACT_DETAILS.generateView(team.getManager(), viewContext));
-```
-
-When updating the `manager` property of a `Team` 
- 
-
-## Migrating from Jackson JSON with Data Transfer Objects
+You could also apply these annotations to the `getManager` method instead applying them to the field.
 
 ## Migrating from JAXB with Data Transfer Objects
+
+TODO
