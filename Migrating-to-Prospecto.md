@@ -69,7 +69,8 @@ ViewTemplate CONTACT_DETAILS = ViewTemplateBuilderProducer
 In the `TeamDTO` we'd change the type for the `manager` property from `ContactDTO` to `View`.
 
 ```
- CONTACT_DETAILS.createApplicator(teamDto.getManager(), viewContext)```
+CONTACT_DETAILS.createApplicator(teamDto.getManager(), viewContext)
+```
 
 When setting the `manager` property of a `TeamDTO` from the corresponding property of a `Team`, we'd generate a view.
 
