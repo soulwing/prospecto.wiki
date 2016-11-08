@@ -3,6 +3,7 @@
 * [Getting Started] (Getting-Started)
 * [Using View Templates] (Using-View-Templates)
 * [Cascading View Application] (Cascading-View-Application)
+* [Model Object Instantiation] (Model-Object-Instantiation)
 * [View Template Features] (View-Template-Features)
 * [Value Type Conversion] (Value-Type-Conversion)
 * [Embedding URLs in Views] (Embedding-URLs-in-Views)
