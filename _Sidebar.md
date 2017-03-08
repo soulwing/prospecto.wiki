@@ -10,6 +10,7 @@
 * [View Metadata Handling] (View-Metadata-Handling)
 * [Customizing View Processing] (Customizing-View-Processing)
 * [Best Practices] (Best-Practices)
+* [Migrating to Prospecto] (Migrating-to-Prospecto)
 * [Theory of Operation] (Theory-of-Operation)
 * [API Javadocs] (http://soulwing.github.io/prospecto/prospecto-api/apidocs/)
 
