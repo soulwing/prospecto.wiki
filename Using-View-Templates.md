@@ -4,9 +4,9 @@ Even though we're focused on RESTful web services in the examples, what is descr
 
 ## Domain Model
 
-In order to illustrate all of the features of view templates, We'll need to expand the small domain model we used in [Getting Started] (Getting-Started). We'll continue on the theme of a model for youth sports leagues, with additional details to represent teams, players, parents, coaches, etc. The UML diagram below shows the principal entity types in the model and their relationships and attributes. There are a number of value types used in the model that are not shown in the UML diagram. We'll see these types in more detail as we encounter them in making view templates. 
+In order to illustrate all of the features of view templates, We'll need to expand the small domain model we used in [Getting Started](Getting-Started). We'll continue on the theme of a model for youth sports leagues, with additional details to represent teams, players, parents, coaches, etc. The UML diagram below shows the principal entity types in the model and their relationships and attributes. There are a number of value types used in the model that are not shown in the UML diagram. We'll see these types in more detail as we encounter them in making view templates. 
 
-[![Figure: Domain Model] (figures/Domain-Model.png)] (figures/Domain-Model.pdf)
+[![Figure: Domain Model](figures/Domain-Model.png)](figures/Domain-Model.pdf)
 
 You can click on the diagram to download a PDF representation that may be easier to read.
 
@@ -14,7 +14,7 @@ Also, while not shown in the model, every one of our entity types will have a au
 
 In order to ensure that client updates don't inadvertently overwrite each other, it is a best practice to use JPA's optimistic locking mechanism by including a `@Version` attribute in your persistent entities. This example assumes that the entity types in our domain model include an optimistic lock version attribute (named `version`).
 
-You can probably imagine what the Java implementation of this domain model will look like, replete with JPA annotations. If not, feel free to look at the implementation in the [demo] (/soulwing/prospecto/tree/master/prospecto-demo-jaxrs/src/main/java/org/soulwing/prospecto/demo/jaxrs/domain).
+You can probably imagine what the Java implementation of this domain model will look like, replete with JPA annotations. If not, feel free to look at the implementation in the [demo](/soulwing/prospecto/tree/master/prospecto-demo-jaxrs/src/main/java/org/soulwing/prospecto/demo/jaxrs/domain).
 
 ## Using View Templates for Basic CRUD Operations
 
@@ -42,7 +42,7 @@ public interface LeagueViews {
 }
 ```
 
-As described in [Best Practices] (Best-Practices#declare-view-templates-as-interface-constants), we declare our view template as an interface constant. Templates are immutable after they are constructed, so making them static constants underscores the idea that they are merely declarations of what goes into a view.
+As described in [Best Practices](Best-Practices#declare-view-templates-as-interface-constants), we declare our view template as an interface constant. Templates are immutable after they are constructed, so making them static constants underscores the idea that they are merely declarations of what goes into a view.
 
 The template says that the league details view is an object (think JSON here) that has three properties: an `id`, a `version`, and a `name`. By including the ID and the version needed by JPA, we can use the same template to create, retrieve, and update a league.
 
@@ -140,7 +140,7 @@ If the input view is not consistent with the template, Prospecto will throw a `V
 
 > **What is this `ViewContext`**?
 >
-> One of the components injected into our service bean is a `ViewContext`. The view context is the central point for customizing and extending Prospecto. As discussed in [Best Practices] (Best-Practices#use-a-cdi-producer-to-create-the-view-context), we typically use a CDI _producer_ method to create an application-scoped view context.
+> One of the components injected into our service bean is a `ViewContext`. The view context is the central point for customizing and extending Prospecto. As discussed in [Best Practices](Best-Practices#use-a-cdi-producer-to-create-the-view-context), we typically use a CDI _producer_ method to create an application-scoped view context.
 
 ### Retrieving a League
 
@@ -169,7 +169,7 @@ We add the `findLeagueById` method to the `LeagueService` interface.
   View findLeagueById(Long id) throws NoSuchEntityException;
 ```
 
-As suggested in [Best Practices] (Best-Practices#use-views-in-service-tier-interfaces), the return value from our service method is a view. This keeps the domain model fully encapsulated inside of the service tier. The only thing a client (or the resource method) knows about the domain model is what we choose to share in the view.
+As suggested in [Best Practices](Best-Practices#use-views-in-service-tier-interfaces), the return value from our service method is a view. This keeps the domain model fully encapsulated inside of the service tier. The only thing a client (or the resource method) knows about the domain model is what we choose to share in the view.
 
 Implementing the service method is almost trivial.
 
@@ -304,4 +304,4 @@ of another entity type, we'd have to handle the case where the client tries to d
 
 ### Looking Forward
 
-The `League` entity also has set of `Division` objects, which we've neglected so far in our discussion. We'll discuss the strategies we can use to apply view templates to associations in [Cascading View Application] (Cascading-View-Application).
+The `League` entity also has set of `Division` objects, which we've neglected so far in our discussion. We'll discuss the strategies we can use to apply view templates to associations in [Cascading View Application](Cascading-View-Application).
