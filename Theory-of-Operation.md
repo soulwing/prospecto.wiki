@@ -1,8 +1,8 @@
 This section describes a lot of the internal details of the Prospecto implementation, which may be helpful in understanding how to use and extend Prospecto.
 
-* [What is a View?] (#what-is-a-view)
-* [How are Views Generated?] (#how-are-views-generated)
-* [How are Views Applied?] (#how-are-views-applied)
+* [What is a View?](#what-is-a-view)
+* [How are Views Generated?](#how-are-views-generated)
+* [How are Views Applied?](#how-are-views-applied)
 
 ### What is a View?
 
@@ -16,13 +16,13 @@ In addition to having one of these types, each view event can have a name, names
 
 A view can be generated from a _view template_. The `ViewTemplate` interface has a `generateView` method that takes a model object and a `ViewContext` as parameters. The generated view contains the model values that were extracted from subject model.
 
-![Figure: View Generation] (figures/View-Generation.png)
+![Figure: View Generation](figures/View-Generation.png)
 
 A view is transformed into a textual representation using a `ViewWriter`. A view writer is obtained from a `ViewWriterFactory` by providing a view instance and a target output stream. When generating the textual representation of a `View`, the built-in view writer implementations read the view's event stream and make the corresponding calls on a JSON-P generator or XML stream writer.  
 
 A view can also be obtained from a `ViewReader`. The built-in reader implementations read a view by responding to the events of a JSON-P parser or XML stream reader and emitting the corresponding `View` events.
 
-![Figure: View Application] (figures/View-Application.png)
+![Figure: View Application](figures/View-Application.png)
 
 The `ViewTemplate` has a `generateApplicator` interface that takes a view (typically created by a `ViewReader`) as well as a `ViewContext`.  The resulting `ViewApplicator` can be used to either update an existing model instance or create an new model instance. The model type updated or created is of the type specified in the root of the source view template.
 
@@ -34,7 +34,7 @@ The implementation of `ViewTemplate.generateView` performs a depth-first travers
 
 View generation is performed by evaluating the root generator node to generate a list of events. Every non-leaf generator node (including the root) generates a structure (e.g. an object or an array), and has a list of children, each of which is another generator node. Leaf generator nodes represent simple values and have no children.
 
-![Figure: View Event Generation] (figures/Event-Generation.png)
+![Figure: View Event Generation](figures/Event-Generation.png)
 
 When the root generator node is evaluated, it emits an appropriate `BEGIN` event. If the root generator node is associated with an object node in the view tree, a `DISCRIMINATOR` event is emitted if needed. The node then evaluates each of its children in order, passing each event emitted by a child into the view. Interior (non-leaf) nodes behave in the same manner as the root node, except that the interior node's own events and the events emitted by its children are passed back to the calling generator node (i.e. back towards the root of the generator tree). Leaf nodes have no children. A leaf node emits a single event of `VALUE` or `META` type or nothing at all. 
 
