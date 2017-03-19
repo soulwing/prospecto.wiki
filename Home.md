@@ -2,7 +2,7 @@ Welcome to the Prospecto wiki!
 
 This is the place to find documentation on how to use Prospecto.
 
-* [What is Prospecto?](What-is-Prospecto)
+* [What is Prospecto?](What-is-Prospecto%3F)
 * [Why Prospecto?](Why-Prospecto)
 * [Getting Started](Getting-Started)
 * [Using View Templates](Using-View-Templates)
