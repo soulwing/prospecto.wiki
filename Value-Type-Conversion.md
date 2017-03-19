@@ -1,12 +1,12 @@
 This section describe the inherent type coercion capabilities for view value types as well as the use of custom `ValueTypeConverter` instances when the built-in support is not sufficient to meet the needs of your application.
 
-* [What is a Value Type?] (#what-is-a-value-type)
-* [Value Type Coercion] (#value-type-coercion)
-* [Using Custom Value Type Converters] (#using-custom-value-type-converters)
-* [Converters Included in the API] (#converters-included-in-the-api)
-  * [Date Type Converter] (#date-type-converter)
-  * [Calendar Type Converter] (#calendar-type-converter)
-  * [Property-Extracting Value Type Converter] (#property-extracting-value-type-converter)
+* [What is a Value Type?](#what-is-a-value-type)
+* [Value Type Coercion](#value-type-coercion)
+* [Using Custom Value Type Converters](#using-custom-value-type-converters)
+* [Converters Included in the API](#converters-included-in-the-api)
+  * [Date Type Converter](#date-type-converter)
+  * [Calendar Type Converter](#calendar-type-converter)
+  * [Property-Extracting Value Type Converter](#property-extracting-value-type-converter)
 
 ## What is a Value Type?
 
@@ -166,7 +166,7 @@ When formatting or parsing a value, it gets a `Locale` object from the view cont
 > This example is a bit contrived. A client probably wouldn't want a formatted currency value, since the client will likely need to perform other calculations using the numeric value. We could make our `Money` type have a `toString` that produces a string representation containing the unscaled numeric value, along with the scale, and the international currency code. We could similarly make a `valueOf` that takes such a string representation and parses to create a `Money` instance. Then Prospecto's automatic type coercion would do all of the work for us.
 
 If we want our converter to be used for all instances of the `Money` value type, wherever they appear in our model, we 
-register our converter with the view context. As described in [Best Practices] (Best-Practices#use-a-cdi-producer-to-create-the-view-context), we typically create and configure the `ViewContext` using a CDI producer method.
+register our converter with the view context. As described in [Best Practices](Best-Practices#use-a-cdi-producer-to-create-the-view-context), we typically create and configure the `ViewContext` using a CDI producer method.
 
 ```
 @ApplicationScoped
@@ -227,7 +227,7 @@ ViewTemplate PLAYER_DETAIL = ViewTemplateBuilderProducer
 ```
 
 This converter has many configurable properties that can be used to handle the almost any date conversion scenario.  
-See the [Javadocs] (http://soulwing.github.io/prospecto/prospecto-api/apidocs/org/soulwing/prospecto/api/converter/DateTypeConverter.html) for full details.
+See the [Javadocs](http://soulwing.github.io/prospecto/prospecto-api/apidocs/org/soulwing/prospecto/api/converter/DateTypeConverter.html) for full details.
 
 Like any other converter, you can register an instance of `DateTypeConverter` with the view context and it will apply to all instances of `Date` (including its subtypes) in your model. Simply append an appropriately configured instance of a date formatter to the view context's `valueTypeConverters` collection.
 
@@ -239,7 +239,7 @@ The `CalendarTypeConverter` supports the JDK's `Calendar` type, with all of the 
 
 This converter allows you to include a value in a view that is one property of a complex model type. A value node with this type cannot be used to update the model. It is typically used for situations in which you want to include some detail from an associated model object, but you don't want or need to use an `object` or `reference` in the view.
 
-In our example [Domain Model] (Using-View-Templates#domain-model), a `Team` has a `Manager`. Suppose we wanted to make a template for a team summary view that includes the name of the manager.  Using `reference` in the template, we could incorporate the properties of the manager in our view.
+In our example [Domain Model](Using-View-Templates#domain-model), a `Team` has a `Manager`. Suppose we wanted to make a template for a team summary view that includes the name of the manager.  Using `reference` in the template, we could incorporate the properties of the manager in our view.
 
 ```
 ViewTemplate TEAM_SUMMARY = ViewTemplateBuilderProducer
@@ -271,4 +271,4 @@ ViewTemplate TEAM_SUMMARY = ViewTemplateBuilderProducer
 
 The value that will be incorporated in the view for the manager is the return value of `getDisplayName`. This could be implemented to concatenate the manager's first given name and surname.
 
-The value returned by the model accessor specified by the converter's configured `propertyName` must be coercible; i.e. it must meet the requirements described in [Value Type Coercion] (#value-type-coercion). In this example, the accessor for `displayName` would typically return `String`.
+The value returned by the model accessor specified by the converter's configured `propertyName` must be coercible; i.e. it must meet the requirements described in [Value Type Coercion](#value-type-coercion). In this example, the accessor for `displayName` would typically return `String`.
