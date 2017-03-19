@@ -1,13 +1,13 @@
-* [Transparent Association Management] (#transparent-association-management)
-* [Customizing To-Many Association Management] (#customizing-to-many-association-management)
-*   [Registering an Association Manager] (#registering-an-association-manager)
-* [Advanced Management of To-Many Associations] (#advanced-management-of-to-many-associations)
-* [Advanced Management of Indexed To-Many Associations] (#advanced-management-of-indexed-to-many-associations)
-* [Advanced Management of To-One Associations] (#advanced-management-of-to-one-associations)
+* [Transparent Association Management](#transparent-association-management)
+* [Customizing To-Many Association Management](#customizing-to-many-association-management)
+*   [Registering an Association Manager](#registering-an-association-manager)
+* [Advanced Management of To-Many Associations](#advanced-management-of-to-many-associations)
+* [Advanced Management of Indexed To-Many Associations](#advanced-management-of-indexed-to-many-associations)
+* [Advanced Management of To-One Associations](#advanced-management-of-to-one-associations)
 
 ## Transparent Collection Management
 
-In [Using View Templates] (Using-View-Templates) we saw how to use a very simple Prospecto view template along with JPA and JAX-RS to implement a RESTful web service that exposes CRUD operations on a small part of our example [domain model] (Using-View-Templates#domain-model). 
+In [Using View Templates](Using-View-Templates) we saw how to use a very simple Prospecto view template along with JPA and JAX-RS to implement a RESTful web service that exposes CRUD operations on a small part of our example [domain model](Using-View-Templates#domain-model). 
 
 We imagined a web application that would be used to manage youth sports leagues, and implemented a RESTful API that would allow a user to create a league, view and update its properties, and delete a league when no longer needed. In our implementation, Prospecto and JPA did most of the work. We simply had to define an appropriate view template and pass views back and forth between our client and the web service.
 
@@ -84,7 +84,7 @@ the `Division` class in our model has a reference to the `League`. Prospecto can
 
 When Prospecto updates a collection or array association in your model, it uses a `ToManyAssociationManager`. The default implementation uses standard JavaBeans property accessors, reflection, and the methods of the Collections API to add, update, and remove elements in a collection association. You can implement your own association manager so that your application code can be involved in managing the collection.
 
-The Prospecto API provides abstract implementations of the `ToManyAssociationManager` interface that you can extend to customize collection update as needed by your application. The way in which collections are managed varies slightly for unordered collections and indexed collections (those based on `List`). If the collection in your model is unordered (e.g. a Set), your association manager should extend `AbstractCollectionAssociationManager`. For List associations, your manager should extend `AbstractListAssociationManager`; see [Advanced Management of Indexed To-Many Associations] (#advanced-management-of-indexed-to-many-associations)
+The Prospecto API provides abstract implementations of the `ToManyAssociationManager` interface that you can extend to customize collection update as needed by your application. The way in which collections are managed varies slightly for unordered collections and indexed collections (those based on `List`). If the collection in your model is unordered (e.g. a Set), your association manager should extend `AbstractCollectionAssociationManager`. For List associations, your manager should extend `AbstractListAssociationManager`; see [Advanced Management of Indexed To-Many Associations](#advanced-management-of-indexed-to-many-associations)
 
 To customize the management of the association between a league and its divisions, we'll extend `AbstractCollectionAssociationManager`.
 
@@ -133,11 +133,11 @@ In most cases, as shown in this implementation, it is sufficient to simply compa
 
 We override the `add` method so that we can ensure that each division added to the collection has its league reference properly set. While not strictly necessary, we also override `remove` so that we can clear the reference to the league when a division is removed from the league.
 
-There are a several other methods on the `AbstractCollectionAssociationManager` we can override to make it work more efficiently. We will discuss this further in [Advanced Management of To-Many Associations] (#advanced-management-of-to-many-associations).
+There are a several other methods on the `AbstractCollectionAssociationManager` we can override to make it work more efficiently. We will discuss this further in [Advanced Management of To-Many Associations](#advanced-management-of-to-many-associations).
 
 ### Registering an Association Manager
 
-Association managers are registered with the view context. As described in [Best Practices#use-a-cdi-producer-to-create-the-view-context], a view context can be easily created and configured in a CDI producer method and then injected in every service bean in which it is needed.
+Association managers are registered with the view context. As described in [Best Practices](Best Practices#use-a-cdi-producer-to-create-the-view-context), a view context can be easily created and configured in a CDI producer method and then injected in every service bean in which it is needed.
 
 ```
 @ApplicationScoped
