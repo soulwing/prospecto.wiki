@@ -137,7 +137,7 @@ There are a several other methods on the `AbstractCollectionAssociationManager` 
 
 ### Registering an Association Manager
 
-Association managers are registered with the view context. As described in [Best Practices](Best Practices#use-a-cdi-producer-to-create-the-view-context), a view context can be easily created and configured in a CDI producer method and then injected in every service bean in which it is needed.
+Association managers are registered with the view context. As described in [Best Practices](Best-Practices#use-a-cdi-producer-to-create-the-view-context), a view context can be easily created and configured in a CDI producer method and then injected in every service bean in which it is needed.
 
 ```
 @ApplicationScoped
