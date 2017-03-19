@@ -1,5 +1,5 @@
 * [What is Prospecto?](What-is-Prospecto%3F)
-* [Why Prospecto?](Why-Prospecto)
+* [Why Prospecto?](Why-Prospecto%3F)
 * [Getting Started](Getting-Started)
 * [Using View Templates](Using-View-Templates)
 * [Cascading View Application](Cascading-View-Application)
