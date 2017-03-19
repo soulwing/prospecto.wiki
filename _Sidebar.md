@@ -1,4 +1,4 @@
-* [What is Prospecto?](What-is-Prospecto)
+* [What is Prospecto?](What-is-Prospecto%3F)
 * [Why Prospecto?](Why-Prospecto)
 * [Getting Started](Getting-Started)
 * [Using View Templates](Using-View-Templates)
