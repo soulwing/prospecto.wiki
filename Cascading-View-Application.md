@@ -4,6 +4,7 @@
 * [Advanced Management of To-Many Associations](#advanced-management-of-to-many-associations)
 * [Advanced Management of Indexed To-Many Associations](#advanced-management-of-indexed-to-many-associations)
 * [Advanced Management of To-One Associations](#advanced-management-of-to-one-associations)
+* [Resolving References for Many-To Associations](#resolving-references-for-many-to-associations)
 
 ## Transparent Association Management
 
@@ -291,3 +292,86 @@ The default manager implementation extends the `AbstractListAssociationManager`.
 ## Advanced Management of To-One Associations
 
 In some circumstances, you might want to have application code involved when a many-to-one or one-to-one association in your model is updated. In this case you can register a `ToOneAssociationManager`. The default implementation extends `AbstractToOneAssociationManager`.
+
+## Resolving References for Many-To Associations
+
+In many domain models, a many-to-one or many-to-many association is used when an entity holds a reference to another entity, but it does not "own" the referenced entity. For example, in our sample domain model a `RosterPlayer` has a many-to-one association to `Player`. Similarly, a `Player` has a many-to-one relationship to a `Division`. 
+
+When applying a view to update a `RosterPlayer`, you could use an association manager to resolve the reference to an existing `Player` and perhaps to create a new persistent `Player` if it doesn't already exist. Because this needs comes up quite frequently, Prospecto provides a simpler alternative. You can instead indicate in the view template that a nested object is a reference to another object and provide a simple `ReferenceResolver` that is capable of locating the referenced entity, optionally creating it if it doesn't exist. 
+
+Let's suppose we have a view template for a `Team` that we want to use to manage a roster of players.
+
+```  
+public interface TeamViews {  
+ 
+ ViewTemplate TEAM_DETAIL = ViewTemplateBuilderProducer
+      .object(Team.class)
+          .value("id")
+          .value("version")
+          .value("name")
+          .reference("division")
+              .value("id")
+              .value("name")
+              .end()
+          .arrayOfObjects("roster")
+              .value("id")
+              .value("version")
+              .reference("player", Player.class)
+                  .value("id")
+                  .value("surname")
+                  .value("givenNames")
+                  .value("preferredName")
+                  .value("birthDate")
+                     .attribute("roleRequired", "MANAGER")
+                  .end()
+              .value("jerseyNumber")
+              .value("position")
+              .end()
+          .end()
+      .build();
+
+}
+```
+
+In this view template, the _division_ property of the team is specified using `reference`. Similarly the _player_ property of each element of the roster array is specified as a `reference`. If we use this view to create or update a team, Prospecto will attempt to find a `ReferenceResolver` objects in the view context to resolve the division and player references.
+
+A reference resolver that supports the `Division` type could be implemented as follows.
+
+```
+public DivisionReferenceResolver implements ReferenceResolver {
+
+  private final EntityManager entityManager;
+
+  public DivisionReferenceResolver(EntityManager entityManager) {
+    this.entityManager = entityManager;
+  }
+
+  public boolean supports(Class<?> type) {
+    return Division.class.isAssignableFrom(type);
+  }
+
+  public Object resolve(Class<?> type, ViewEntity reference) 
+      throws ViewInputException {
+    Object id = reference.get("id");
+    Division division = entityManager.find(Division.class, id);
+    if (division == null) {
+      throw new ViewInputException("division " + id + " does not exist");
+    }
+    return division; 
+  }
+
+}
+```
+
+The `supports` method simply checks that the requested type is `Division`. The resolve method gets the type that is requested to be resolved (`Division` in this case) along with a `ViewEntity`. The view entity object contains all of the properties of reference specified in the view template. In this case, the view entity will contain two properties; _id_ and _name_. We can use these properties in any manner we wish to resolve the reference to a `Division` object. For our resolver, we inject an `EntityManager` in the constructor and use it to find the referenced entity. If we don't find it we throw an exception to abort application of the view. Otherwise, we simply return the division entity we found. Prospecto will then inject this division instance into the team instance.
+
+We could change the resolver to create divisions "on the fly". Instead of throwing an exception, the resolver could instantiate a new Division, set the name (using the _name_ property from the view entity), persist it using the entity manager, and then return the newly persistent division.
+
+Before we can apply this view to create or update a team, we must first register our reference resolver with the view context.
+
+```
+  ReferenceResolver divisionReferenceResolver = new DivisionReferenceResolver(entityManager);
+  viewContext.getReferenceResolvers().append(divisionReferenceResolver);
+```
+
+A very similar approach would be used to resolve the player reference in the roster array of the view.
