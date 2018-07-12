@@ -1,11 +1,11 @@
 This page identifies several best practices for using Prospecto in your application.
 
-1. [Declare View Templates as Interface Constants] (#declare-view-templates-as-interface-constants)
-2. [Use Views in Service Tier Interfaces] (#use-views-in-service-tier-interfaces)
-3. [Defer Textual Representations to the Web Tier] (#defer-textual-representations-to-the-web-tier)
-4. [Use the Same View Template for Single-Entity Find and Update] (#use-the-same-view-template-for-single-entity-find-and-update)
-5. [Use a CDI Producer to Create the View Context] (#use-a-cdi-producer-to-create-the-view-context)
-6. [Use the View Envelope for Collection Metadata] (#use-the-view-envelope-for-collection-metadata)
+1. [Declare View Templates as Interface Constants](#declare-view-templates-as-interface-constants)
+2. [Use Views in Service Tier Interfaces](#use-views-in-service-tier-interfaces)
+3. [Defer Textual Representations to the Web Tier](#defer-textual-representations-to-the-web-tier)
+4. [Use the Same View Template for Single-Entity Find and Update](#use-the-same-view-template-for-single-entity-find-and-update)
+5. [Use a CDI Producer to Create the View Context](#use-a-cdi-producer-to-create-the-view-context)
+6. [Use the View Envelope for Collection Metadata](#use-the-view-envelope-for-collection-metadata)
 
 The examples used in the practices described here all use Java EE standard technologies, such as JPA, CDI, and JAX-RS. If you're using another framework, the practices are generally still appropriate, but the execution will be a little different.
 
