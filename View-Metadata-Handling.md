@@ -1,7 +1,7 @@
 Prospecto views can include arbitrary metadata values. A metadata value is produced by a `MetadataHandler`, when generating a view from a template. When a view is applied to update a model, metadata values that are present in the view can be consumed by the same handler.
 
-* [Specifying Literal Metadata] (#specifying-literal-metadata)
-* [Using Custom Metadata Handlers] (#using-custom-metadata-handlers)
+* [Specifying Literal Metadata](#specifying-literal-metadata)
+* [Using Custom Metadata Handlers](#using-custom-metadata-handlers)
 
 ## Specifying Literal Metadata
 
