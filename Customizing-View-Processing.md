@@ -1,12 +1,12 @@
 This section will describe the various listener types available and how they can be used to customize view processing.
 
-* [Listeners and the View Context] (#listeners-and-the-view-context)
-* [View Node Listeners] (#view-node-listeners)
-* [View Node Acceptors] (#view-node-acceptors)
-* [View Node Property Listeners] (#view-node-property-listeners)
-* [View Node Property Interceptors] (#view-node-property-interceptors)
-* [View Node Entity Listeners] (#view-node-entity-listeners)
-* [View Traversal Listeners] (#view-traversal-listeners)
+* [Listeners and the View Context](#listeners-and-the-view-context)
+* [View Node Listeners](#view-node-listeners)
+* [View Node Acceptors](#view-node-acceptors)
+* [View Node Property Listeners](#view-node-property-listeners)
+* [View Node Property Interceptors](#view-node-property-interceptors)
+* [View Node Entity Listeners](#view-node-entity-listeners)
+* [View Traversal Listeners](#view-traversal-listeners)
 
 ## Listeners and the View Context
 
