@@ -304,7 +304,7 @@ Let's suppose we have a view template for a `Team` that we want to use to manage
 ```  
 public interface TeamViews {  
  
- ViewTemplate TEAM_DETAIL = ViewTemplateBuilderProducer
+  ViewTemplate TEAM_DETAIL = ViewTemplateBuilderProducer
       .object(Team.class)
           .value("id")
           .value("version")
