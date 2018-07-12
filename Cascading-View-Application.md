@@ -77,8 +77,7 @@ The UI will provide controls to allow the user to add divisions to the league. W
 
 Assuming that we've configured the JPA association to cascade the PERSIST and MERGE operations, it'll (almost) just work. There's (almost) nothing else we need to do to support creating or updating a league and its associated divisions. When applying the input view to a league instance, it will reconcile the contents of the set of divisions to match the divisions specified in the view; it adds, updates, or removes division entities as needed.
 
-Why almost? Prospecto will indeed update the set of divisions in the league exactly as needed. However, in our domain model, 
-the `Division` class in our model has a reference to the `League`. Prospecto can't (yet) know that this reference needs to be set when a division is added to a league. But we can easily arrange to be involved as Prospecto updates the set of divisions using a `ToManyAssociationManager`.
+Why almost? Prospecto will indeed update the set of divisions in the league exactly as needed. However, in our domain model,  the `Division` class in our model has a reference to the `League`. Prospecto can't (yet) know that this reference needs to be set when a division is added to a league. But we can easily arrange to be involved as Prospecto updates the set of divisions using a `ToManyAssociationManager`.
 
 ## Customizing To-Many Association Management
 
