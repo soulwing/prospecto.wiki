@@ -36,6 +36,8 @@ ViewTemplate MY_TEMPLATE = ViewTemplateBuilderProducer
 
 As shown in the example, you can specify a class literal to identify the handler type, and you can specify arbitrary name-value pairs for configuration properties that will be injected into the handler after it is created. Additionally, any `@PostConstruct` methods on the handler class will be invoked after the instance has been created and configuration properties have been injected.
 
+You can also simply refer to an existing `MetadataHandler` instance. In this case, it is assumed that the handler is fully initialized.
+
 Your `MetadataHandler` implements two methods; one to produce a value when a view is generated, the other to consume a value when a view is applied to update a model.
 
 ```
