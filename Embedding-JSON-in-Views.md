@@ -175,3 +175,90 @@ Embedded JSON can also be used when using a `ViewApplicator` to apply view input
 
 
 ## Using `splice` with the `JsonSpliceHandler`
+
+Another mechanism for embedding JSON in your views is to use the `splice` node type in a `ViewTemplate`, along with the provided `JsonSpliceHandler`. This approach is most appropriate when you want to augment a view that corresponds to some model object in your domain with some form of metadata that is represented using JSON. 
+
+For example, in formal REST API development using HATEOS, resource representations include links that can be used by the client to manipulate the state of the resource. These links provide an abstraction that allows the client to properly use the resource by invoking appropriate HTTP methods with the provided links. If you create a domain model to represent aspects of the resources of your API, you may find it helpful to keep the determination of which links should be provided with a given resource separate from the model representation of the resource itself. Prospecto's support for splicing JSON structures into your model views is ideal for this purpose.
+
+Continuing our previous example of a user e-mail service, suppose that in serving a representation of a mail message resource to a client, we wish to include links to allow the user to move the message to another folder (e.g. Junk or Important), or to deliver the message if it is currently in a draft state. 
+
+Let's start by augmenting our previous `MAIL_MESSAGE_VIEW` to allow the links to be spliced in.
+
+```java
+static final ViewTemplate MAIL_MESSAGE_VIEW = ViewTemplateBuilderProducer
+    .object(MailMessage.class)
+        .value("headers")
+        .value("body")
+        .splice("links", JsonSpliceHandler.getInstance())
+            .attribute(MailMessageLinkService.producer())
+            .attribute(MailMessageLinkService.consumer())
+        .end()
+    .build();
+```
+
+The splice handler requires a couple of attributes which provide functions that are used by the handler. A `JsonSpliceHandler.Producer` instance is used to obtain the JSON structure to splice into the view. A `JsonSpliceHandler.Consumer` is used when applying a representation of the view to update a model, allowing the input JSON structure to be used in some manner. Now let's look at an example of how we might implement these functions.
+
+```java
+public class MailMessageLinkService {
+
+  public static JsonSpliceHandler.Producer producer() {
+    return (node, context) ->
+        context.get(MailMessageLinkService.class).getLinks(node, context);
+  }
+
+  public static JsonSpliceHandler.Consumer consumer() {
+    return (object, node, context) -> { /* no-op */ };
+  }
+
+  public JsonObject getLinks(SpliceNode node, ViewContext context) {
+    return Json.createObjectBuilder()
+        .add("send", "/api/messages/25/delivery")
+        .add("delete", "/api/messages/25")
+        .build();
+  }
+
+}
+```
+
+Our _producer_ expects to find an instance of a `MailMessageLinkService` in the view context, and uses it to obtain a JSON object containing some links. In the example, our links are just static strings, but the service could accomplish the creation of the links in a more sophisticated manner. Our _consumer_ in this example doesn't do anything at all, but in another application you might wish to accept some sort of JSON structure containing metadata and the consumer would be responsible for determining the disposition of that metadata. The approach we use in defining the producer and consumer allows them to be statically defined so they can be used in a static view template as seen here.
+
+With those definitions in place, let's update our example to generate a view containing the splice. The only change here is that we need to put an instance of our `MailMessageLinkService` into the view context so that will be available for the splice operation. We append a new mutable scope to the context and an instance of the service into it. In a real application, the service would likely be an injected bean or other component.
+
+```java
+MailMessage message = new MailMessage();
+message.setHeader("To", "somebody@nowhere.net");
+message.setHeader("Delivered", "here", "there", "everywhere");
+message.setBody("Hey there!");
+
+OptionsMap options = new OptionsMap();
+options.put(WriterKeys.PRETTY_PRINT_OUTPUT, true);
+
+ViewContext context = ViewContextProducer.newContext();
+MutableScope scope = context.appendScope();
+scope.put(new MailMessageLinkService());
+
+View view = MAIL_MESSAGE_VIEW.generateView(message, context);
+
+ViewWriterFactoryProducer.getFactory("JSON", options)
+     .newWriter(view, System.out).writeView();
+```
+
+Now when we run the example, we get the following output.
+
+```json
+{
+    "headers": {
+        "To": "somebody@nowhere.net",
+        "Delivered": [
+            "here",
+            "there",
+            "everywhere"
+        ]
+    },
+    "body": "Hey there!",
+    "links": {
+        "send": "/api/messages/1/delivery",
+        "delete": "/api/messages/1"
+    }
+}
+```
