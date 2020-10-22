@@ -196,7 +196,7 @@ static final ViewTemplate MAIL_MESSAGE_VIEW = ViewTemplateBuilderProducer
     .build();
 ```
 
-The splice handler requires a couple of attributes which provide functions that are used by the handler. A `JsonSpliceHandler.Producer` instance is used to obtain the JSON structure to splice into the view. A `JsonSpliceHandler.Consumer` is used when applying a representation of the view to update a model, allowing the input JSON structure to be used in some manner. Now let's look at an example of how we might implement these functions.
+When using the `splice` node we must provide a name for the node and a `SpliceHandler` instance. We use a static method to obtain an instance of the `JsonSpliceHandler`. The splice handler requires a couple of attributes which provide functions that are used by the handler. A `JsonSpliceHandler.Producer` instance is used to obtain the JSON structure to splice into the view. A `JsonSpliceHandler.Consumer` is used when applying a representation of the view to update a model, allowing the input JSON structure to be used in some manner. Now let's look at an example of how we might implement these functions.
 
 ```java
 public class MailMessageLinkService {
