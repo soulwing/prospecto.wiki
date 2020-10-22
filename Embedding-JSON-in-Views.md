@@ -13,7 +13,7 @@ There are two mechanisms you can use for embedding JSON in your views.
 
 This is the simplest mechanism for embedding JSON structures in your views, and applies when your model objects use the `JsonObject` or `JsonArray` types to represent certain data structures. 
 
-Since Prospecto currently does not provide support for model relationships that use the `Map` type, you might sometimes find yourself wanting to include structures in your views that use name-value pair mappings. As long as these structures are composed of simple types supported by JSON, you can use Prospecto's embedded JSON support to include representations of these structures in your views.
+You might sometimes find yourself wanting to include structures in your views that use name-value pair mappings. Prospecto currently does not provide support for model relationships that use the `Map` type, but if your Map structures are composed of simple types that can be represented using JSON, you can use Prospecto's embedded JSON support to include representations of these structures in your views.
 
 Suppose we have a model that represents a user's mailbox with a `MailMessage` object for representing a message in the mailbox. Messages typically include some _header_ fields and a body. 
 
