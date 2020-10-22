@@ -5,6 +5,7 @@ Need to discuss
 * container nodes: `object`, `arrayOfObjects`, `reference`, `arrayOfReferences`, `envelope`
 * value nodes: `value`, `meta`, `url`, `arrayOfValues`
   * special value nodes: `toStringValue`, `name`
+* splice nodes: `splice`
 * polymorphic type support: `discriminator`, `subtype`
 * node configuration: `allow`, `accessType`, `source`, `attribute`
 
