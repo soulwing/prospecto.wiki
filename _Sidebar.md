@@ -7,6 +7,7 @@
 * [View Template Features](View-Template-Features)
 * [Value Type Conversion](Value-Type-Conversion)
 * [Embedding URLs in Views](Embedding-URLs-in-Views)
+* [Embedding JSON in Views](Embedding-JSON-in-Views)
 * [View Metadata Handling](View-Metadata-Handling)
 * [Customizing View Processing](Customizing-View-Processing)
 * [Best Practices](Best-Practices)
