@@ -4,8 +4,8 @@ Prospecto's mechanisms for embedded JSON includes support in all of the provided
 
 There are two mechanisms you can use for embedding JSON in your views.
 
-1. [Using `JsonObject` or `JsonArray` as a model property type](#Using-JsonObject-or-JsonArra-as-a-Model-Property-Type)
-2. [Using `splice` with the `JsonSpliceHandler`](#Using-splice-with-the-JsonSpliceHandler)
+1. [Using `JsonObject` or `JsonArray` as a model property type](#using-jsonObject-or-jsonarray-as-a-model-property-type)
+2. [Using `splice` with the `JsonSpliceHandler`](#using-splice-with-the-jsonsplicehandler)
 
 ## Using `JsonObject` or `JsonArray` as a Model Property Type
 
