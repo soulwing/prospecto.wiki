@@ -15,9 +15,9 @@ This is the simplest mechanism for embedding JSON structures in your views, and 
 
 You might sometimes find yourself wanting to include structures in your views that use name-value pair mappings. Prospecto currently does not provide support for model relationships that use the `Map` type, but if your Map structures are composed of simple types that can be represented using JSON, you can use Prospecto's embedded JSON support to include representations of these structures in your views.
 
-Suppose we have a model that represents a user's mailbox with a `MailMessage` object for representing a message in the mailbox. Messages typically include some _header_ fields and a body. 
+Suppose we create a model for representing e-mail messages sent between users. In our model, we might have a `MailMessage` object for representing a message in the mailbox. Messages typically include some _header_ fields and a _body_. For the purpose of this example, we'll assume that the body is just a string, even though you can probably imagine needing a much richer structure for supporting things like attachments.
 
-Header fields are name-value pairs and are often represented in Java using a map structure. Often mail systems will allow multiple values for some headers; for example in RFC-822 email, the `Delivered` header field may appear multiple times in the header of a given message. A map that represents such header fields would use the field names as the key and would use strings and/or lists of strings as the corresponding value.
+Message header fields are name-value pairs and are often represented in Java using a map structure. Often, mail systems will allow multiple values for certain header fields; for example in RFC-822 email, the `Delivered` header field may appear multiple times in the header of a given message. A map that represents such header fields would use the field name as the key and would use a list of strings as the corresponding value.
 
 One possible implementation of `MailMessage` is as follows.
 
