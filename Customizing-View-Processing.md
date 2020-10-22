@@ -12,7 +12,7 @@ This section will describe the various listener types available and how they can
 
 All listener subtypes are registered with your application's `ViewContext`; simply call `getListeners` and append your listeners to the returned collection in the order in which you wish them to be invoked.  
 
-A given listener object can implement any number of Prospecto's `ViewListener` sub-interfaces. When notifying listeners about a particular view processing event, Prospecto asks the view context for all listeners the implement a given listener interface; it then invokes those listeners in the order in which they appear in the context's listener collection.
+A given listener object can implement any number of Prospecto's `ViewListener` sub-interfaces. When notifying listeners about a particular view processing event, Prospecto asks the view context for all listeners that implement a given listener interface; it then invokes those listeners in the order in which they appear in the context's listener collection.
 
 Each of the listener event object types (the argument to a listener method) contains a reference to the view context for the view processing cycle in progress. The context available to the event is scoped. 
 
