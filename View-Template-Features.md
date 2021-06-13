@@ -8,6 +8,7 @@ Need to discuss
 * splice nodes: `splice`
 * polymorphic type support: `discriminator`, `subtype`
 * node configuration: `allow`, `accessType`, `source`, `attribute`
+* transparent support of properties with Optional getter return type
 
 
 
